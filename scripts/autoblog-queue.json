@@ -21,11 +21,23 @@
         "lapu_parbaudes.pa_nisam.Renovācija.atradumi[id=nav_h1,nav_meta,nav_schema,nav_sitemap,alt_puse,nav_og]"
       ],
       "facts": [
-        {"text": "Pārbaudīta tikai katra uzņēmuma sākumlapa; apakšlapas netika pārbaudītas.", "source": "LatSEO CRM agregātu apraksts (autoblogs-dati/README.md)"},
-        {"text": "Bezmaksas video audits: personalizēts ekrāna ieraksts 24 h laikā, 0 €.", "source": "latseo.com/pakalpojumi-un-cenas/"}
+        {
+          "text": "Pārbaudīta tikai katra uzņēmuma sākumlapa; apakšlapas netika pārbaudītas.",
+          "source": "LatSEO CRM agregātu apraksts (autoblogs-dati/README.md)"
+        },
+        {
+          "text": "Bezmaksas video audits: personalizēts ekrāna ieraksts 24 h laikā, 0 €.",
+          "source": "latseo.com/pakalpojumi-un-cenas/"
+        }
       ],
-      "links": ["/bezmaksas-audits/", "/tehniskais-seo/", "/blogs/aiz-kadra-5-lietas-ko-parbaudu-katra-seo-audita-video-un-k/"],
-      "review": true
+      "links": [
+        "/bezmaksas-audits/",
+        "/tehniskais-seo/",
+        "/blogs/aiz-kadra-5-lietas-ko-parbaudu-katra-seo-audita-video-un-k/"
+      ],
+      "review": true,
+      "status": "review_pending",
+      "branch": "autoblog-review/ko-atradu-rigas-uznemumu-majaslapas"
     },
     {
       "slug": "pagespeed-rigas-uznemumu-majaslapas",
@@ -43,9 +55,16 @@
         "lapu_parbaudes.pa_nisam.Renovācija.mediānas"
       ],
       "facts": [
-        {"text": "Vaicājumu „pagespeed” Latvijā Google meklē vidēji 390 reizes mēnesī (12 mēneši līdz 2026-10).", "source": "DataForSEO / Google Ads meklējumu apjoms, pieprasīts 2026-11-27 (autoblogs-temas.md #2)"}
+        {
+          "text": "Vaicājumu „pagespeed” Latvijā Google meklē vidēji 390 reizes mēnesī (12 mēneši līdz 2026-10).",
+          "source": "DataForSEO / Google Ads meklējumu apjoms, pieprasīts 2026-11-27 (autoblogs-temas.md #2)"
+        }
       ],
-      "links": ["/tehniskais-seo/", "/bezmaksas-audits/", "/blogs/majaslapa-neparadas-google/"],
+      "links": [
+        "/tehniskais-seo/",
+        "/bezmaksas-audits/",
+        "/blogs/majaslapa-neparadas-google/"
+      ],
       "review": false
     },
     {
@@ -57,11 +76,24 @@
       "angle": "Raksts palīdz uzņēmējam, kurš meklē SEO speciālistu vai aģentūru, saprast, ko jautāt pirms līguma: kas iekļauts ikmēneša darbā, kā izskatās atskaite, kas notiek pirmajos mēnešos, kā tiek mērīti rezultāti un kāpēc garantētas pozīcijas ir sarkanais karogs. Kā konkrētu piemēru izmantot manas publicētās cenas un to, kas tajās iekļauts. GSC pieprasījuma skaitļus drīkst minēt tikai kā latseo.com Search Console datus. Konkurentu cenas nesalīdzināt (nav avota).",
       "data_keys": [],
       "facts": [
-        {"text": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26: „seo speciālists” 830 rādījumi (vidējā pozīcija 18), „seo aģentūra” 580 (pozīcija 40), „seo firma” 211 (pozīcija 8), „seo eksperts” 201, „seo uzņēmums” 105, „seo konsultācijas” 46 + 54.", "source": "SEO rīka GSC dati, project_id=1 (autoblogs-temas.md #5)"},
-        {"text": "LatSEO ikmēneša SEO no 300 €/mēn. (bez PVN): tehniskais SEO, satura optimizācija, saišu veidošana, monitorings un ikmēneša atskaite.", "source": "latseo.com/pakalpojumi-un-cenas/"},
-        {"text": "LatSEO SEO audits no 150 € (bez PVN): pilna mājaslapas tehniskā, satura un saišu profila analīze ar rekomendāciju sarakstu. Video audits 24 h laikā — 0 €.", "source": "latseo.com/pakalpojumi-un-cenas/"}
+        {
+          "text": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26: „seo speciālists” 830 rādījumi (vidējā pozīcija 18), „seo aģentūra” 580 (pozīcija 40), „seo firma” 211 (pozīcija 8), „seo eksperts” 201, „seo uzņēmums” 105, „seo konsultācijas” 46 + 54.",
+          "source": "SEO rīka GSC dati, project_id=1 (autoblogs-temas.md #5)"
+        },
+        {
+          "text": "LatSEO ikmēneša SEO no 300 €/mēn. (bez PVN): tehniskais SEO, satura optimizācija, saišu veidošana, monitorings un ikmēneša atskaite.",
+          "source": "latseo.com/pakalpojumi-un-cenas/"
+        },
+        {
+          "text": "LatSEO SEO audits no 150 € (bez PVN): pilna mājaslapas tehniskā, satura un saišu profila analīze ar rekomendāciju sarakstu. Video audits 24 h laikā — 0 €.",
+          "source": "latseo.com/pakalpojumi-un-cenas/"
+        }
       ],
-      "links": ["/seo-pakalpojumi-riga/", "/pakalpojumi-un-cenas/", "/blogs/kas-ietekme-seo-pakalpojumu-cenu-latvija-5-faktori-ko-lie/"],
+      "links": [
+        "/seo-pakalpojumi-riga/",
+        "/pakalpojumi-un-cenas/",
+        "/blogs/kas-ietekme-seo-pakalpojumu-cenu-latvija-5-faktori-ko-lie/"
+      ],
       "review": false
     },
     {
@@ -73,12 +105,28 @@
       "angle": "Raksts paskaidro, ko uzņēmējam skatīties Search Console (rādījumi, klikšķi, vidējā pozīcija, vaicājumi, indeksācija), izmantojot latseo.com paša datus kā godīgu piemēru: daudz rādījumu, bet maz klikšķu, un ko tas nozīmē. Tikai latseo.com dati, nekādu klientu datu. Skaitļi tikai no facts.",
       "data_keys": [],
       "facts": [
-        {"text": "latseo.com blogs, pēdējās 28 dienas līdz 2026-11-27: 2 174 rādījumi Google meklēšanā, 3 klikšķi.", "source": "latseo.com Google Search Console (autoblogs-temas.md #6)"},
-        {"text": "Vaicājums „lokālais seo”: 1 482 rādījumi 90 dienās, vidējā pozīcija 9,1, 0 klikšķu.", "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #6, #15)"},
-        {"text": "Audita vaicājumi 90 dienās: „seo audits” 957 rādījumi, „bezmaksas seo audits” 738 + 182, „mājaslapas audits” 317; vidējā pozīcija 12–20, 0 klikšķu.", "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #1)"},
-        {"text": "Vaicājumu „google search console” Latvijā meklē vidēji 4 400 reizes mēnesī; 12 mēnešos pieprasījums audzis no 3 600 līdz 6 600 (okt. 2026).", "source": "DataForSEO / Google Ads, pieprasīts 2026-11-27 (autoblogs-temas.md #6)"}
+        {
+          "text": "latseo.com blogs, pēdējās 28 dienas līdz 2026-11-27: 2 174 rādījumi Google meklēšanā, 3 klikšķi.",
+          "source": "latseo.com Google Search Console (autoblogs-temas.md #6)"
+        },
+        {
+          "text": "Vaicājums „lokālais seo”: 1 482 rādījumi 90 dienās, vidējā pozīcija 9,1, 0 klikšķu.",
+          "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #6, #15)"
+        },
+        {
+          "text": "Audita vaicājumi 90 dienās: „seo audits” 957 rādījumi, „bezmaksas seo audits” 738 + 182, „mājaslapas audits” 317; vidējā pozīcija 12–20, 0 klikšķu.",
+          "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #1)"
+        },
+        {
+          "text": "Vaicājumu „google search console” Latvijā meklē vidēji 4 400 reizes mēnesī; 12 mēnešos pieprasījums audzis no 3 600 līdz 6 600 (okt. 2026).",
+          "source": "DataForSEO / Google Ads, pieprasīts 2026-11-27 (autoblogs-temas.md #6)"
+        }
       ],
-      "links": ["/blogs/ka-notiek-google-meklesana-patiesiba-indeksacija-rangi-un/", "/blogs/majaslapa-neparadas-google/", "/tehniskais-seo/"],
+      "links": [
+        "/blogs/ka-notiek-google-meklesana-patiesiba-indeksacija-rangi-un/",
+        "/blogs/majaslapa-neparadas-google/",
+        "/tehniskais-seo/"
+      ],
       "review": false
     },
     {
@@ -93,10 +141,19 @@
         "lapu_parbaudes.visas.pagespeed_pec_cms"
       ],
       "facts": [
-        {"text": "Latvijā Google meklē „wix” vidēji 1 900 reizes mēnesī un „wordpress” 1 600 reizes mēnesī (12 mēneši līdz 2026-10). Daļa ir zīmolu un esošo lietotāju meklējumi, ne izvēle.", "source": "DataForSEO / Google Ads meklējumu apjoms, pieprasīts 2026-11-27 (autoblogs-temas.md #3)"}
+        {
+          "text": "Latvijā Google meklē „wix” vidēji 1 900 reizes mēnesī un „wordpress” 1 600 reizes mēnesī (12 mēneši līdz 2026-10). Daļa ir zīmolu un esošo lietotāju meklējumi, ne izvēle.",
+          "source": "DataForSEO / Google Ads meklējumu apjoms, pieprasīts 2026-11-27 (autoblogs-temas.md #3)"
+        }
       ],
-      "avoid": ["shopify"],
-      "links": ["/tehniskais-seo/", "/blogs/majaslapu-izstradatajs-ka-izveleties/", "/pakalpojumi-un-cenas/"],
+      "avoid": [
+        "shopify"
+      ],
+      "links": [
+        "/tehniskais-seo/",
+        "/blogs/majaslapu-izstradatajs-ka-izveleties/",
+        "/pakalpojumi-un-cenas/"
+      ],
       "review": false
     },
     {
@@ -111,7 +168,11 @@
         "lapu_parbaudes.visas.atradumi[id=veca_kajene]"
       ],
       "facts": [],
-      "links": ["/blogs/uznemuma-majaslapa-obligatas-lapas/", "/pakalpojumi-un-cenas/", "/bezmaksas-audits/"],
+      "links": [
+        "/blogs/uznemuma-majaslapa-obligatas-lapas/",
+        "/pakalpojumi-un-cenas/",
+        "/bezmaksas-audits/"
+      ],
       "review": false
     }
   ]

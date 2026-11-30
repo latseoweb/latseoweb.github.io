@@ -1,0 +1,356 @@
+{
+ "izlase": {
+  "apraksts": "Rīgas un apkārtnes uzņēmumu mājaslapas no vismaz 10 nozarēm, pārbaudītas 2026. gada 11.–27. novembrī",
+  "periods": [
+   "2026-11-11",
+   "2026-11-27"
+  ],
+  "periods_teksts": "2026. gada 11.–27. novembrī",
+  "n_parbauditas_lapas": 207,
+  "n_nozares_ar_vismaz_10_lapam": 10,
+  "parbaude": "automātiska sākumlapas pārbaude un Google PageSpeed tests telefonam (laboratorijas mērījums)",
+  "ierobežojumi": [
+   "Google Business Profile (Google kartes profils): CRM to nepārbauda — nav datu.",
+   "Cik uzņēmumu nišā vispār nav mājaslapas: CRM glabā tikai atlasītos leadus, ne visu katalogu, tāpēc īpatsvaru nevar aprēķināt.",
+   "Tikai sākumlapa: apakšlapas nav pārbaudītas.",
+   "CMS zināms tikai lapām ar generator meta tagu."
+  ]
+ },
+ "dati": {
+  "lapu_parbaudes.n_neatvērās": 10,
+  "lapu_parbaudes.n_bez_mājaslapas": 12,
+  "lapu_parbaudes.visas.atradumi": [
+   {
+    "rādītājs": "Lapa atveras bez HTTPS",
+    "n": 207,
+    "skaits": 12,
+    "procenti": 5.8,
+    "id": "nav_https"
+   },
+   {
+    "rādītājs": "Nav mobilās versijas iestatījuma (viewport)",
+    "n": 207,
+    "skaits": 10,
+    "procenti": 4.8,
+    "id": "nav_viewport"
+   },
+   {
+    "rādītājs": "Sākumlapai nav virsraksta (title)",
+    "n": 207,
+    "skaits": 3,
+    "procenti": 1.4,
+    "id": "nav_title"
+   },
+   {
+    "rādītājs": "Virsraksts (title) īsāks par 20 zīmēm",
+    "n": 207,
+    "skaits": 38,
+    "procenti": 18.4,
+    "id": "title_iss"
+   },
+   {
+    "rādītājs": "Virsraksts (title) garāks par 70 zīmēm (Google nogriež)",
+    "n": 207,
+    "skaits": 18,
+    "procenti": 8.7,
+    "id": "title_gars"
+   },
+   {
+    "rādītājs": "Nav meta apraksta (meta description)",
+    "n": 207,
+    "skaits": 46,
+    "procenti": 22.2,
+    "id": "nav_meta"
+   },
+   {
+    "rādītājs": "Sākumlapā nav H1 virsraksta",
+    "n": 207,
+    "skaits": 53,
+    "procenti": 25.6,
+    "id": "nav_h1"
+   },
+   {
+    "rādītājs": "Sākumlapā vairāk par vienu H1",
+    "n": 207,
+    "skaits": 37,
+    "procenti": 17.9,
+    "id": "vairaki_h1"
+   },
+   {
+    "rādītājs": "Vismaz pusei attēlu nav ALT apraksta (lapām ar ≥4 attēliem)",
+    "n": 189,
+    "skaits": 64,
+    "procenti": 33.9,
+    "id": "alt_puse"
+   },
+   {
+    "rādītājs": "Sākumlapas HTML atbilde ilgāka par 3 s",
+    "n": 207,
+    "skaits": 6,
+    "procenti": 2.9,
+    "id": "lena_html"
+   },
+   {
+    "rādītājs": "Sākumlapā mazāk par 150 vārdiem teksta",
+    "n": 207,
+    "skaits": 26,
+    "procenti": 12.6,
+    "id": "maz_teksta"
+   },
+   {
+    "rādītājs": "Nav sitemap.xml",
+    "n": 207,
+    "skaits": 35,
+    "procenti": 16.9,
+    "id": "nav_sitemap"
+   },
+   {
+    "rādītājs": "Nav strukturēto datu (Schema.org JSON-LD)",
+    "n": 207,
+    "skaits": 90,
+    "procenti": 43.5,
+    "id": "nav_schema"
+   },
+   {
+    "rādītājs": "Nav Open Graph (kā lapa izskatās, daloties sociālajos tīklos)",
+    "n": 207,
+    "skaits": 62,
+    "procenti": 30.0,
+    "id": "nav_og"
+   },
+   {
+    "rādītājs": "Nav canonical saites",
+    "n": 207,
+    "skaits": 49,
+    "procenti": 23.7,
+    "id": "nav_canonical"
+   },
+   {
+    "rādītājs": "Nav norādīta lapas valoda (html lang)",
+    "n": 207,
+    "skaits": 26,
+    "procenti": 12.6,
+    "id": "nav_lang"
+   },
+   {
+    "rādītājs": "Kājenē 2+ gadus vecs gads (©)",
+    "n": 109,
+    "skaits": 20,
+    "procenti": 18.3,
+    "id": "veca_kajene"
+   },
+   {
+    "rādītājs": "Google PageSpeed (mobilais) zem 50/100",
+    "n": 207,
+    "skaits": 28,
+    "procenti": 13.5,
+    "id": "psi_zem_50"
+   },
+   {
+    "rādītājs": "Google PageSpeed (mobilais) 90/100 vai vairāk",
+    "n": 207,
+    "skaits": 32,
+    "procenti": 15.5,
+    "id": "psi_90_plus"
+   },
+   {
+    "rādītājs": "Galvenais saturs telefonā parādās vēlāk par 2,5 s (LCP, Google robeža “labs”)",
+    "n": 207,
+    "skaits": 184,
+    "procenti": 88.9,
+    "id": "lcp_virs_2_5"
+   },
+   {
+    "rādītājs": "Galvenais saturs telefonā parādās vēlāk par 4 s (LCP, Google robeža “slikts”)",
+    "n": 207,
+    "skaits": 155,
+    "procenti": 74.9,
+    "id": "lcp_virs_4"
+   },
+   {
+    "rādītājs": "Lapa ielādējoties “lēkā” (CLS > 0,1)",
+    "n": 207,
+    "skaits": 28,
+    "procenti": 13.5,
+    "id": "cls_virs_0_1"
+   }
+  ],
+  "lapu_parbaudes.visas.mediānas": {
+   "psi_score": {
+    "rādītājs": "Google PageSpeed mobilais (0–100)",
+    "mediāna": 69,
+    "n": 207
+   },
+   "lcp_s": {
+    "rādītājs": "LCP telefonā, sekundes",
+    "mediāna": 7.0,
+    "n": 207
+   },
+   "html_atbilde_s": {
+    "rādītājs": "Sākumlapas HTML atbildes laiks, sekundes",
+    "mediāna": 0.4,
+    "n": 207
+   },
+   "html_kb": {
+    "rādītājs": "Sākumlapas HTML izmērs, KB",
+    "mediāna": 137,
+    "n": 207
+   },
+   "vardi": {
+    "rādītājs": "Vārdu skaits sākumlapā",
+    "mediāna": 427,
+    "n": 207
+   },
+   "problemas": {
+    "rādītājs": "Atrasto problēmu skaits vienai lapai (no mūsu pārbaudes saraksta)",
+    "mediāna": 3,
+    "n": 207
+   }
+  },
+  "lapu_parbaudes.pa_nisam.Zobārstniecība.n_lapas": 34,
+  "lapu_parbaudes.pa_nisam.Zobārstniecība.atradumi[id=nav_h1,nav_meta,nav_schema,nav_sitemap,alt_puse,nav_og]": [
+   {
+    "rādītājs": "Nav meta apraksta (meta description)",
+    "n": 34,
+    "skaits": 4,
+    "procenti": 11.8,
+    "id": "nav_meta"
+   },
+   {
+    "rādītājs": "Sākumlapā nav H1 virsraksta",
+    "n": 34,
+    "skaits": 8,
+    "procenti": 23.5,
+    "id": "nav_h1"
+   },
+   {
+    "rādītājs": "Vismaz pusei attēlu nav ALT apraksta (lapām ar ≥4 attēliem)",
+    "n": 31,
+    "skaits": 9,
+    "procenti": 29.0,
+    "id": "alt_puse"
+   },
+   {
+    "rādītājs": "Nav sitemap.xml",
+    "n": 34,
+    "skaits": 3,
+    "procenti": 8.8,
+    "id": "nav_sitemap"
+   },
+   {
+    "rādītājs": "Nav strukturēto datu (Schema.org JSON-LD)",
+    "n": 34,
+    "skaits": 10,
+    "procenti": 29.4,
+    "id": "nav_schema"
+   },
+   {
+    "rādītājs": "Nav Open Graph (kā lapa izskatās, daloties sociālajos tīklos)",
+    "n": 34,
+    "skaits": 7,
+    "procenti": 20.6,
+    "id": "nav_og"
+   }
+  ],
+  "lapu_parbaudes.pa_nisam.Auto remonts.n_lapas": 22,
+  "lapu_parbaudes.pa_nisam.Auto remonts.atradumi[id=nav_h1,nav_meta,nav_schema,nav_sitemap,alt_puse,nav_og]": [
+   {
+    "rādītājs": "Nav meta apraksta (meta description)",
+    "n": 22,
+    "skaits": 4,
+    "procenti": 18.2,
+    "id": "nav_meta"
+   },
+   {
+    "rādītājs": "Sākumlapā nav H1 virsraksta",
+    "n": 22,
+    "skaits": 6,
+    "procenti": 27.3,
+    "id": "nav_h1"
+   },
+   {
+    "rādītājs": "Vismaz pusei attēlu nav ALT apraksta (lapām ar ≥4 attēliem)",
+    "n": 20,
+    "skaits": 5,
+    "procenti": 25.0,
+    "id": "alt_puse"
+   },
+   {
+    "rādītājs": "Nav sitemap.xml",
+    "n": 22,
+    "skaits": 3,
+    "procenti": 13.6,
+    "id": "nav_sitemap"
+   },
+   {
+    "rādītājs": "Nav strukturēto datu (Schema.org JSON-LD)",
+    "n": 22,
+    "skaits": 6,
+    "procenti": 27.3,
+    "id": "nav_schema"
+   },
+   {
+    "rādītājs": "Nav Open Graph (kā lapa izskatās, daloties sociālajos tīklos)",
+    "n": 22,
+    "skaits": 4,
+    "procenti": 18.2,
+    "id": "nav_og"
+   }
+  ],
+  "lapu_parbaudes.pa_nisam.Renovācija.n_lapas": 20,
+  "lapu_parbaudes.pa_nisam.Renovācija.atradumi[id=nav_h1,nav_meta,nav_schema,nav_sitemap,alt_puse,nav_og]": [
+   {
+    "rādītājs": "Nav meta apraksta (meta description)",
+    "n": 20,
+    "skaits": 3,
+    "procenti": 15.0,
+    "id": "nav_meta"
+   },
+   {
+    "rādītājs": "Sākumlapā nav H1 virsraksta",
+    "n": 20,
+    "skaits": 1,
+    "procenti": 5.0,
+    "id": "nav_h1"
+   },
+   {
+    "rādītājs": "Vismaz pusei attēlu nav ALT apraksta (lapām ar ≥4 attēliem)",
+    "n": 19,
+    "skaits": 10,
+    "procenti": 52.6,
+    "id": "alt_puse"
+   },
+   {
+    "rādītājs": "Nav sitemap.xml",
+    "n": 20,
+    "skaits": 0,
+    "procenti": 0.0,
+    "id": "nav_sitemap"
+   },
+   {
+    "rādītājs": "Nav strukturēto datu (Schema.org JSON-LD)",
+    "n": 20,
+    "skaits": 8,
+    "procenti": 40.0,
+    "id": "nav_schema"
+   },
+   {
+    "rādītājs": "Nav Open Graph (kā lapa izskatās, daloties sociālajos tīklos)",
+    "n": 20,
+    "skaits": 3,
+    "procenti": 15.0,
+    "id": "nav_og"
+   }
+  ]
+ },
+ "facts": [
+  {
+   "text": "Pārbaudīta tikai katra uzņēmuma sākumlapa; apakšlapas netika pārbaudītas.",
+   "source": "LatSEO CRM agregātu apraksts (autoblogs-dati/README.md)"
+  },
+  {
+   "text": "Bezmaksas video audits: personalizēts ekrāna ieraksts 24 h laikā, 0 €.",
+   "source": "latseo.com/pakalpojumi-un-cenas/"
+  }
+ ]
+}
