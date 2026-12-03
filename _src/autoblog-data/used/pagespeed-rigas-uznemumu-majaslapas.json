@@ -1,0 +1,229 @@
+{
+ "izlase": {
+  "apraksts": "Rīgas un apkārtnes uzņēmumu mājaslapas no vismaz 10 nozarēm, pārbaudītas 2026. gada 11.–27. novembrī",
+  "periods": [
+   "2026-11-11",
+   "2026-11-27"
+  ],
+  "periods_teksts": "2026. gada 11.–27. novembrī",
+  "n_parbauditas_lapas": 207,
+  "n_nozares_ar_vismaz_10_lapam": 10,
+  "parbaude": "automātiska sākumlapas pārbaude un Google PageSpeed tests telefonam (laboratorijas mērījums)",
+  "ierobežojumi": [
+   "Google Business Profile (Google kartes profils): CRM to nepārbauda — nav datu.",
+   "Cik uzņēmumu nišā vispār nav mājaslapas: CRM glabā tikai atlasītos leadus, ne visu katalogu, tāpēc īpatsvaru nevar aprēķināt.",
+   "Tikai sākumlapa: apakšlapas nav pārbaudītas.",
+   "CMS zināms tikai lapām ar generator meta tagu."
+  ]
+ },
+ "dati": {
+  "lapu_parbaudes.visas.mediānas": {
+   "psi_score": {
+    "rādītājs": "Google PageSpeed mobilais (0–100)",
+    "mediāna": 69,
+    "n": 207
+   },
+   "lcp_s": {
+    "rādītājs": "LCP telefonā, sekundes",
+    "mediāna": 7.0,
+    "n": 207
+   },
+   "html_atbilde_s": {
+    "rādītājs": "Sākumlapas HTML atbildes laiks, sekundes",
+    "mediāna": 0.4,
+    "n": 207
+   },
+   "html_kb": {
+    "rādītājs": "Sākumlapas HTML izmērs, KB",
+    "mediāna": 137,
+    "n": 207
+   },
+   "vardi": {
+    "rādītājs": "Vārdu skaits sākumlapā",
+    "mediāna": 427,
+    "n": 207
+   },
+   "problemas": {
+    "rādītājs": "Atrasto problēmu skaits vienai lapai (no mūsu pārbaudes saraksta)",
+    "mediāna": 3,
+    "n": 207
+   }
+  },
+  "lapu_parbaudes.visas.atradumi[id=psi_zem_50,psi_90_plus,lcp_virs_2_5,lcp_virs_4,cls_virs_0_1,lena_html]": [
+   {
+    "rādītājs": "Sākumlapas HTML atbilde ilgāka par 3 s",
+    "n": 207,
+    "skaits": 6,
+    "procenti": 2.9,
+    "id": "lena_html"
+   },
+   {
+    "rādītājs": "Google PageSpeed (mobilais) zem 50/100",
+    "n": 207,
+    "skaits": 28,
+    "procenti": 13.5,
+    "id": "psi_zem_50"
+   },
+   {
+    "rādītājs": "Google PageSpeed (mobilais) 90/100 vai vairāk",
+    "n": 207,
+    "skaits": 32,
+    "procenti": 15.5,
+    "id": "psi_90_plus"
+   },
+   {
+    "rādītājs": "Galvenais saturs telefonā parādās vēlāk par 2,5 s (LCP, Google robeža “labs”)",
+    "n": 207,
+    "skaits": 184,
+    "procenti": 88.9,
+    "id": "lcp_virs_2_5"
+   },
+   {
+    "rādītājs": "Galvenais saturs telefonā parādās vēlāk par 4 s (LCP, Google robeža “slikts”)",
+    "n": 207,
+    "skaits": 155,
+    "procenti": 74.9,
+    "id": "lcp_virs_4"
+   },
+   {
+    "rādītājs": "Lapa ielādējoties “lēkā” (CLS > 0,1)",
+    "n": 207,
+    "skaits": 28,
+    "procenti": 13.5,
+    "id": "cls_virs_0_1"
+   }
+  ],
+  "lapu_parbaudes.visas.pagespeed_pec_cms": {
+   "Wix": {
+    "n": 38,
+    "psi_mediāna": 74.0,
+    "n_psi": 38,
+    "lcp_s_mediāna": 6.3,
+    "n_lcp": 38
+   },
+   "nav norādīts": {
+    "n": 105,
+    "psi_mediāna": 69,
+    "n_psi": 105,
+    "lcp_s_mediāna": 7.0,
+    "n_lcp": 105
+   },
+   "WordPress": {
+    "n": 42,
+    "psi_mediāna": 66.0,
+    "n_psi": 42,
+    "lcp_s_mediāna": 8.7,
+    "n_lcp": 42
+   },
+   "cits": {
+    "n": 18,
+    "psi_mediāna": 63.0,
+    "n_psi": 18,
+    "lcp_s_mediāna": 9.0,
+    "n_lcp": 18
+   }
+  },
+  "lapu_parbaudes.pa_nisam.Zobārstniecība.mediānas": {
+   "psi_score": {
+    "rādītājs": "Google PageSpeed mobilais (0–100)",
+    "mediāna": 67.5,
+    "n": 34
+   },
+   "lcp_s": {
+    "rādītājs": "LCP telefonā, sekundes",
+    "mediāna": 6.3,
+    "n": 34
+   },
+   "html_atbilde_s": {
+    "rādītājs": "Sākumlapas HTML atbildes laiks, sekundes",
+    "mediāna": 0.3,
+    "n": 34
+   },
+   "html_kb": {
+    "rādītājs": "Sākumlapas HTML izmērs, KB",
+    "mediāna": 183.0,
+    "n": 34
+   },
+   "vardi": {
+    "rādītājs": "Vārdu skaits sākumlapā",
+    "mediāna": 386.5,
+    "n": 34
+   },
+   "problemas": {
+    "rādītājs": "Atrasto problēmu skaits vienai lapai (no mūsu pārbaudes saraksta)",
+    "mediāna": 3.0,
+    "n": 34
+   }
+  },
+  "lapu_parbaudes.pa_nisam.Auto remonts.mediānas": {
+   "psi_score": {
+    "rādītājs": "Google PageSpeed mobilais (0–100)",
+    "mediāna": 74.5,
+    "n": 22
+   },
+   "lcp_s": {
+    "rādītājs": "LCP telefonā, sekundes",
+    "mediāna": 6.1,
+    "n": 22
+   },
+   "html_atbilde_s": {
+    "rādītājs": "Sākumlapas HTML atbildes laiks, sekundes",
+    "mediāna": 0.3,
+    "n": 22
+   },
+   "html_kb": {
+    "rādītājs": "Sākumlapas HTML izmērs, KB",
+    "mediāna": 362.5,
+    "n": 22
+   },
+   "vardi": {
+    "rādītājs": "Vārdu skaits sākumlapā",
+    "mediāna": 291.5,
+    "n": 22
+   },
+   "problemas": {
+    "rādītājs": "Atrasto problēmu skaits vienai lapai (no mūsu pārbaudes saraksta)",
+    "mediāna": 2.0,
+    "n": 22
+   }
+  },
+  "lapu_parbaudes.pa_nisam.Renovācija.mediānas": {
+   "psi_score": {
+    "rādītājs": "Google PageSpeed mobilais (0–100)",
+    "mediāna": 71.5,
+    "n": 20
+   },
+   "lcp_s": {
+    "rādītājs": "LCP telefonā, sekundes",
+    "mediāna": 7.1,
+    "n": 20
+   },
+   "html_atbilde_s": {
+    "rādītājs": "Sākumlapas HTML atbildes laiks, sekundes",
+    "mediāna": 0.3,
+    "n": 20
+   },
+   "html_kb": {
+    "rādītājs": "Sākumlapas HTML izmērs, KB",
+    "mediāna": 222.0,
+    "n": 20
+   },
+   "vardi": {
+    "rādītājs": "Vārdu skaits sākumlapā",
+    "mediāna": 371.0,
+    "n": 20
+   },
+   "problemas": {
+    "rādītājs": "Atrasto problēmu skaits vienai lapai (no mūsu pārbaudes saraksta)",
+    "mediāna": 2.5,
+    "n": 20
+   }
+  }
+ },
+ "facts": [
+  {
+   "text": "Vaicājumu „pagespeed” Latvijā Google meklē vidēji 390 reizes mēnesī (12 mēneši līdz 2026-10).",
+   "source": "DataForSEO / Google Ads meklējumu apjoms, pieprasīts 2026-11-27 (autoblogs-temas.md #2)"
+  }
+ ]
+}
