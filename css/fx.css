@@ -19,10 +19,12 @@
 @media (min-width:768px){
   .fx .spiral{height:240vh;margin-bottom:var(--sp-lg)}
   .fx .spiral__stage{position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));overflow:hidden;perspective:1600px;perspective-origin:50% 40%}
-  .fx .spiral__track{--step:64px;--turn:36deg;display:block;position:absolute;left:50%;top:38%;width:0;height:0;transform-style:preserve-3d;
+  .fx .spiral__track{--w:clamp(150px,15vw,220px);--r:calc(var(--w) * 1.6);--step:calc(var(--w) * .22);--turn:36deg;
+    display:block;position:absolute;left:50%;top:40%;width:0;height:0;transform-style:preserve-3d;
     transform:translateY(calc(var(--p,0) * (var(--n) - 1) * var(--step) * -1)) rotateY(calc(var(--p,0) * (var(--n) - 1) * var(--turn) * -1))}
-  .fx .spiral__track li{position:absolute;left:-150px;top:-94px;width:300px;
-    transform:translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * var(--turn))) translateZ(440px);backface-visibility:hidden}
+  .fx .spiral__track li{position:absolute;left:calc(var(--w) / -2);top:calc(var(--w) * -.36);width:var(--w);
+    transform:translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * var(--turn))) translateZ(var(--r));backface-visibility:hidden}
+  .fx .spiral__track a{font-size:var(--fs-xs)}
 }
 
 /* ---------- gravity (home, above the contact form) ---------- */

@@ -60,19 +60,30 @@ function portal(sec) {
 /* ---------- 9. Spiral gallery: CSS 3D helix, scroll sets --p (0..1) ---------- */
 function spiral(sec) {
   const track = sec.querySelector(".spiral__track");
-  gsapReady().then((ST) => {
-    ST.create({
-      trigger: sec, start: "top top+=72", end: "bottom bottom", scrub: 0.4,
-      onUpdate: (self) => track.style.setProperty("--p", self.progress.toFixed(4)),
-    });
-  }).catch(() => {});
+  const stage = sec.querySelector(".spiral__stage");
+  const HDR = 72; // sticky stage sits under the sticky header
+  // Measured live on every frame (no cached trigger positions): CSS loaded late above the section
+  // (ix-*.css swap, instrument scripts) shifts its offset, which left a cached progress stuck at 1.
+  const span = () => Math.max(1, sec.offsetHeight - stage.offsetHeight);
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    if (!wide()) return;
+    const p = Math.min(1, Math.max(0, (HDR - sec.getBoundingClientRect().top) / span()));
+    track.style.setProperty("--p", p.toFixed(4));
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  addEventListener("load", queue);
+  update();
   // keyboard users: bring a focused item to the front
   track.addEventListener("focusin", (e) => {
     const li = e.target.closest("li");
     if (!li || !wide()) return;
     const n = track.children.length, i = [...track.children].indexOf(li);
-    const top = sec.getBoundingClientRect().top + scrollY - 72;
-    scrollTo({ top: top + (sec.offsetHeight - innerHeight + 72) * (i / (n - 1)), behavior: "instant" });
+    const top = sec.getBoundingClientRect().top + scrollY - HDR;
+    scrollTo({ top: top + span() * (i / (n - 1)), behavior: "instant" });
   });
 }
 
@@ -215,7 +226,7 @@ function jelly(els) {
 if (document.documentElement.classList.contains("fx")) {
   const p = $("[data-portal]"), s = $("[data-spiral]"), g = $("[data-gravity]"), t = $("[data-tunnel]");
   if (p) portal(p);
-  if (s && wide()) spiral(s);
+  if (s) spiral(s);
   if (g) gravity(g);
   if (t) tunnel(t);
   const j = [...document.querySelectorAll("#projekti .proof-grid > .pf, .tunnel__grid li")];
