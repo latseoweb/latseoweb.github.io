@@ -3,8 +3,6 @@
    html.fx, which the page sets inline only when prefers-reduced-motion is not "reduce"; the HTML/CSS
    defaults are the static fallbacks. Heavy libs load on demand from pinned CDN versions. */
 const CDN = {
-  gsap: "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js",
-  st: "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js",
   matter: "https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js",
   three: "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
 };
@@ -16,10 +14,6 @@ const script = (src) => (loaded[src] ||= new Promise((ok, err) => {
   s.src = src; s.onload = ok; s.onerror = err;
   document.head.appendChild(s);
 }));
-const gsapReady = () => script(CDN.gsap).then(() => script(CDN.st)).then(() => {
-  window.gsap.registerPlugin(window.ScrollTrigger);
-  return window.ScrollTrigger;
-});
 // Runs fn once when el gets within `margin` of the viewport.
 const near = (el, margin, fn) => {
   const io = new IntersectionObserver((es) => {
@@ -30,99 +24,140 @@ const near = (el, margin, fn) => {
 // Calls fn(true/false) as el enters/leaves the viewport (pause render loops off-screen).
 const onScreen = (el, fn) => new IntersectionObserver((es) => fn(es[es.length - 1].isIntersecting)).observe(el);
 
-/* ---------- 10. Letter portal: scroll zooms through the counter of the "O" ---------- */
-function portal(sec) {
-  const word = sec.querySelector(".portal__word");
-  const o = sec.querySelector("[data-portal-o]");
-  let origin = "50% 50%", maxScale = 60;
-  const measure = () => {
-    word.style.transform = "none";
-    const w = word.getBoundingClientRect(), r = o.getBoundingClientRect();
-    // with line-height:1 the span box centre sits on the O's counter (cap-height middle)
-    origin = `${r.left - w.left + r.width / 2}px ${r.top - w.top + r.height * 0.5}px`;
-    word.style.transformOrigin = origin;
-    // counter is ~0.3 of the glyph height; scale until it covers the whole viewport
-    maxScale = (2.2 * Math.max(innerWidth, innerHeight)) / (r.height * 0.3);
-  };
-  gsapReady().then((ST) => {
-    measure();
-    ST.create({
-      trigger: sec, start: "top top", end: "bottom bottom", scrub: true,
-      onRefreshInit: measure,
-      onUpdate: (self) => {
-        const p = self.progress;
-        word.style.transform = `scale(${1 + Math.pow(p, 3) * (maxScale - 1)})`;
-      },
-    });
-  }).catch(() => {});
-}
-
-/* ---------- 9. Spiral gallery: CSS 3D helix, scroll sets --p (0..1) ---------- */
-function spiral(sec) {
-  const track = sec.querySelector(".spiral__track");
-  const stage = sec.querySelector(".spiral__stage");
-  const HDR = 72; // sticky stage sits under the sticky header
-  // Measured live on every frame (no cached trigger positions): CSS loaded late above the section
-  // (ix-*.css swap, instrument scripts) shifts its offset, which left a cached progress stuck at 1.
-  const span = () => Math.max(1, sec.offsetHeight - stage.offsetHeight);
+const HDR = 72; // sticky stages sit under the sticky header (--header-height)
+// Progress 0..1 of a tall section whose sticky stage is pinned under the header. Measured live on every
+// frame instead of cached trigger positions: late CSS/instrument scripts above shift the section.
+const sticky = (sec, stage, fn) => {
   let raf = 0;
-  const update = () => {
+  const run = () => {
     raf = 0;
-    if (!wide()) return;
-    const p = Math.min(1, Math.max(0, (HDR - sec.getBoundingClientRect().top) / span()));
-    track.style.setProperty("--p", p.toFixed(4));
+    const span = Math.max(1, sec.offsetHeight - stage.offsetHeight);
+    fn(Math.min(1, Math.max(0, (HDR - sec.getBoundingClientRect().top) / span)));
   };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(run); };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   addEventListener("load", queue);
-  update();
-  // keyboard users: bring a focused item to the front
+  run();
+  return run;
+};
+
+/* ---------- 10. Letter portal (desktop): scroll zooms through the counter of the "O" ---------- */
+function portal(sec) {
+  const stage = sec.querySelector(".portal__stage");
+  const inner = sec.querySelector(".portal__inner");
+  const word = sec.querySelector(".portal__word");
+  const o = sec.querySelector("[data-portal-o]");
+  const fade = sec.querySelectorAll(".portal__sub, .portal__cue");
+  let dx = 0, dy = 0, max = 40, measured = false;
+  const measure = () => {
+    measured = true;
+    word.style.transform = "none";
+    word.style.fontSize = "";
+    // fit the word to the container's inner width (and at most ~half the stage height)
+    const cs = getComputedStyle(inner);
+    const avail = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const fs = parseFloat(getComputedStyle(word).fontSize);
+    word.style.fontSize = Math.min(fs * avail / word.scrollWidth, stage.clientHeight * 0.52).toFixed(1) + "px";
+    // exact centre of the O glyph from its ink box (canvas metrics of the same font)
+    const f = getComputedStyle(word);
+    const ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`;
+    const m = ctx.measureText("O");
+    const wr = word.getBoundingClientRect(), r = o.getBoundingClientRect();
+    const baseline = r.top + (r.height - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+    const cx = r.left + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2;
+    const cy = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    word.style.transformOrigin = `${(cx - wr.left).toFixed(1)}px ${(cy - wr.top).toFixed(1)}px`;
+    const sr = stage.getBoundingClientRect();
+    dx = sr.left + sr.width / 2 - cx;
+    dy = sr.top + sr.height / 2 - cy;
+    // the counter is roughly a third of the glyph width; grow it past the stage diagonal
+    max = (1.3 * Math.hypot(sr.width, sr.height)) / ((m.actualBoundingBoxRight + m.actualBoundingBoxLeft) * 0.3);
+    word.dataset.o = `${cx.toFixed(1)},${cy.toFixed(1)}`; // O centre in viewport px at p=0 (for checks)
+  };
+  const paint = (p) => {
+    if (!wide()) return;
+    if (!measured) measure();
+    const e = Math.min(1, p * 1.6), s = 1 + (max - 1) * p * p * p;
+    word.style.transform = `translate(${(dx * e).toFixed(1)}px,${(dy * e).toFixed(1)}px) scale(${s.toFixed(3)})`;
+    fade.forEach((el) => (el.style.opacity = Math.max(0, 1 - p * 5).toFixed(2)));
+    stage.style.opacity = Math.min(1, Math.max(0, (1 - p) / 0.45)).toFixed(3);
+  };
+  const run = sticky(sec, stage, paint);
+  const again = () => { measured = false; run(); };
+  addEventListener("resize", again);
+  if (document.fonts) document.fonts.ready.then(again);
+}
+
+/* ---------- 9. Spiral gallery: CSS 3D helix, scroll sets --p; the caption shows the front project ---------- */
+function spiral(sec) {
+  const stage = sec.querySelector(".spiral__stage");
+  const track = sec.querySelector(".spiral__track");
+  const items = [...track.children];
+  const now = Object.fromEntries([...sec.querySelectorAll("[data-now]")].map((e) => [e.dataset.now, e]));
+  const n = items.length;
+  let front = 0;
+  const run = sticky(sec, stage, (p) => {
+    if (!wide()) return;
+    track.style.setProperty("--p", p.toFixed(4));
+    const i = Math.round(p * (n - 1));
+    if (i === front) return;
+    front = i;
+    now.name.textContent = items[i].querySelector(".spiral__name").textContent;
+    now.tag.textContent = items[i].querySelector(".spiral__tag").textContent;
+    now.metric.textContent = items[i].querySelector(".spiral__metric")?.textContent || "";
+  });
+  // keyboard users: scroll so the focused card comes to the front
   track.addEventListener("focusin", (e) => {
     const li = e.target.closest("li");
     if (!li || !wide()) return;
-    const n = track.children.length, i = [...track.children].indexOf(li);
     const top = sec.getBoundingClientRect().top + scrollY - HDR;
-    scrollTo({ top: top + span() * (i / (n - 1)), behavior: "instant" });
+    scrollTo({ top: top + (sec.offsetHeight - stage.offsetHeight) * (items.indexOf(li) / (n - 1)), behavior: "instant" });
+    run();
   });
 }
 
-/* ---------- 3. Gravity: words fall and pile up (matter.js), draggable with a mouse ---------- */
+/* ---------- 3. Gravity (desktop): the list items fall and pile up (matter.js), draggable with a mouse ---------- */
 function gravity(box) {
-  near(box, "0px 0px -25% 0px", () => script(CDN.matter).then(() => {
+  const io = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    start();
+  }, { threshold: 0.5 });
+  io.observe(box);
+  const start = () => script(CDN.matter).then(() => {
     const { Engine, Bodies, Composite, Body, Mouse, MouseConstraint } = window.Matter;
     const items = [...box.children];
-    const sizes = items.map((li) => [li.offsetWidth, li.offsetHeight]);
+    const b0 = box.getBoundingClientRect();
+    // each word starts above its current (flex, settled) spot, so the pile ends up roughly where it was
+    const rects = items.map((li) => li.getBoundingClientRect());
+    const sizes = rects.map((r) => [r.width, r.height]);
     box.classList.add("is-live");
-    let W = box.clientWidth, H = box.clientHeight;
+    let W = box.clientWidth;
+    const H = box.clientHeight;
     const engine = Engine.create();
-    engine.gravity.y = 1;
-    const T = 60;
+    const T = 200;
     const ground = Bodies.rectangle(W / 2, H + T / 2, W * 3, T, { isStatic: true });
-    const left = Bodies.rectangle(-T / 2, -H, T, H * 4, { isStatic: true });
-    const right = Bodies.rectangle(W + T / 2, -H, T, H * 4, { isStatic: true });
-    const bodies = items.map((li, i) => {
-      const [w, h] = sizes[i];
-      return Bodies.rectangle(Math.min(W - w / 2, Math.max(w / 2, Math.random() * W)), -h - i * (h + 8),
-        w, h, { angle: (Math.random() - 0.5) * 0.6, restitution: 0.25, friction: 0.4, chamfer: { radius: 2 } });
-    });
+    const left = Bodies.rectangle(-T / 2, 0, T, H * 6, { isStatic: true });
+    const right = Bodies.rectangle(W + T / 2, 0, T, H * 6, { isStatic: true });
+    const bodies = rects.map((r, i) => Bodies.rectangle(r.left - b0.left + r.width / 2, r.top - b0.top + r.height / 2 - H * 0.8 - i * 40,
+      r.width, r.height, { angle: (Math.random() - 0.5) * 0.5, restitution: 0.2, friction: 0.5, chamfer: { radius: 1 } }));
     Composite.add(engine.world, [ground, left, right, ...bodies]);
-
     if (matchMedia("(pointer: fine)").matches) {
       const mouse = Mouse.create(box);
       mouse.pixelRatio = 1;
       // matter.js blocks page scrolling over the box with these; the page must keep scrolling
       for (const ev of ["mousewheel", "DOMMouseScroll", "wheel"]) mouse.element.removeEventListener(ev, mouse.mousewheel);
-      for (const ev of ["touchstart", "touchmove", "touchend"]) {
-        mouse.element.removeEventListener(ev, ev === "touchstart" ? mouse.mousedown : ev === "touchmove" ? mouse.mousemove : mouse.mouseup);
-      }
+      mouse.element.removeEventListener("touchstart", mouse.mousedown);
+      mouse.element.removeEventListener("touchmove", mouse.mousemove);
+      mouse.element.removeEventListener("touchend", mouse.mouseup);
       Composite.add(engine.world, MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } }));
       box.classList.add("is-drag");
     }
-
     let run = false, raf = 0, last = 0;
     const frame = (t) => {
-      Engine.update(engine, Math.min(t - (last || t - 16.7), 33) || 16.7);
+      Engine.update(engine, last ? Math.min(t - last, 33) : 16.7);
       last = t;
       bodies.forEach((b, i) => {
         const [w, h] = sizes[i];
@@ -130,6 +165,7 @@ function gravity(box) {
       });
       if (run) raf = requestAnimationFrame(frame);
     };
+    frame(0);
     onScreen(box, (vis) => {
       run = vis;
       cancelAnimationFrame(raf);
@@ -137,12 +173,12 @@ function gravity(box) {
       if (vis) raf = requestAnimationFrame(frame);
     });
     addEventListener("resize", () => {
-      W = box.clientWidth; H = box.clientHeight;
+      W = box.clientWidth;
       Body.setPosition(ground, { x: W / 2, y: H + T / 2 });
-      Body.setPosition(right, { x: W + T / 2, y: -H });
-      bodies.forEach((b) => { if (b.position.x > W) Body.setPosition(b, { x: W - 40, y: -40 }); });
+      Body.setPosition(right, { x: W + T / 2, y: 0 });
+      bodies.forEach((b) => { if (b.position.x > W) Body.setPosition(b, { x: W - 80, y: -40 }); });
     });
-  }).catch(() => {}));
+  }).catch(() => {});
 }
 
 /* ---------- 8. Photo tunnel: rings of real screenshots/covers, scroll flies the camera ---------- */
@@ -225,9 +261,9 @@ function jelly(els) {
 
 if (document.documentElement.classList.contains("fx")) {
   const p = $("[data-portal]"), s = $("[data-spiral]"), g = $("[data-gravity]"), t = $("[data-tunnel]");
-  if (p) portal(p);
+  if (p && wide()) portal(p);
   if (s) spiral(s);
-  if (g) gravity(g);
+  if (g && wide()) gravity(g);
   if (t) tunnel(t);
   const j = [...document.querySelectorAll("#projekti .proof-grid > .pf, .tunnel__grid li")];
   if (j.length) jelly(j);
