@@ -1,0 +1,51 @@
+/* Scroll effects (js/effects.js). Every block has a static default for no-JS and reduced motion;
+   the moving version only applies under html.fx (set inline when motion is allowed). */
+
+/* ---------- letter portal (home, above the hero) ---------- */
+.portal{display:none}
+.fx .portal{display:block;height:180vh;position:relative;background:var(--paper)}
+.portal__stage{position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));height:calc(100svh - var(--header-height));display:grid;place-items:center;overflow:hidden}
+.portal__word{margin:0;font-family:var(--ff-heading);font-weight:900;font-size:min(23vw,40vh);line-height:1;color:transparent;white-space:nowrap;
+  background:var(--ink) url(/assets/images/rigas_fons.webp) 58% 35%/190% auto no-repeat;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-stroke:1px var(--ink);will-change:transform;user-select:none}
+@media (max-width:767px){.fx .portal{height:150vh}.portal__word{background-size:320% auto}}
+
+/* ---------- spiral gallery (home, projects) ---------- */
+.spiral{margin-bottom:var(--sp-xl)}
+.spiral__track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:var(--sp-md)}
+.spiral__track a{display:block;color:var(--ink);font-size:var(--fs-sm);font-weight:500}
+.spiral__track img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--paper-2);margin-bottom:.4rem}
+.spiral__track a:hover span,.spiral__track a:focus-visible span{color:var(--accent);text-decoration:underline}
+@media (min-width:768px){
+  .fx .spiral{height:240vh;margin-bottom:var(--sp-lg)}
+  .fx .spiral__stage{position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));overflow:hidden;perspective:1600px;perspective-origin:50% 40%}
+  .fx .spiral__track{--step:64px;--turn:36deg;display:block;position:absolute;left:50%;top:38%;width:0;height:0;transform-style:preserve-3d;
+    transform:translateY(calc(var(--p,0) * (var(--n) - 1) * var(--step) * -1)) rotateY(calc(var(--p,0) * (var(--n) - 1) * var(--turn) * -1))}
+  .fx .spiral__track li{position:absolute;left:-150px;top:-94px;width:300px;
+    transform:translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * var(--turn))) translateZ(440px);backface-visibility:hidden}
+}
+
+/* ---------- gravity (home, above the contact form) ---------- */
+.gravity{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.gravity li{padding:.45rem .9rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--ff-heading);font-weight:700;font-size:var(--fs-md);line-height:1.2;white-space:nowrap}
+.gravity li:nth-child(3n+1){background:var(--accent);border-color:var(--accent);color:#fff}
+.gravity.is-live{display:block;position:relative;height:340px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.gravity.is-live li{position:absolute;left:0;top:0;will-change:transform}
+.gravity.is-drag li{cursor:grab}
+@media (max-width:767px){.gravity.is-live{height:440px}.gravity li{font-size:var(--fs-sm)}}
+
+/* ---------- photo tunnel (majaslapas-izstrade) ---------- */
+.tunnel{background:var(--paper-2);padding:var(--sp-2xl) 0}
+.tunnel__stage{display:none}
+.tunnel__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--sp-md);list-style:none}
+.tunnel__grid a{display:block;color:var(--ink);font-size:var(--fs-sm);line-height:1.35}
+.tunnel__grid img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--paper);margin-bottom:.4rem}
+.tunnel__grid a:hover span,.tunnel__grid a:focus-visible span{color:var(--accent);text-decoration:underline}
+.fx .tunnel.is-3d{height:260vh;padding:0}
+.fx .tunnel.is-3d .tunnel__stage{display:block;position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));overflow:hidden}
+.fx .tunnel.is-3d .tunnel__stage canvas{display:block;width:100%;height:100%}
+.fx .tunnel.is-3d .container{display:none}
+
+/* ---------- jelly (majaslapas-izstrade; var set per element by JS) ---------- */
+.fx .jelly{transform:skewY(var(--skew,0deg));transform-origin:50% 50%}
+@media (max-width:767px){.tunnel__grid,.spiral__track{grid-template-columns:1fr 1fr;gap:var(--sp-sm) .75rem}.tunnel__grid a{font-size:var(--fs-xs)}}
