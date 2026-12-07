@@ -1,12 +1,14 @@
 /* Scroll effects (js/effects.js). Every block has a static default for no-JS and reduced motion;
    the moving version only applies under html.fx (set inline when motion is allowed). */
 
-/* ---------- letter portal (home, above the hero; desktop only) ---------- */
+/* ---------- letter portal (home, above the hero; desktop only) ----------
+   The stage overlaps the hero (negative margin). JS cuts a hole the shape of the O's counter into the
+   stage with a mask and zooms it, so the hero is seen through the O and the hole finally covers the screen. */
 .portal{display:none}
 @media (min-width:768px){
-  /* the stage overlaps the hero (negative margin) and fades out at the end, so the zoom lands on the hero */
-  .fx .portal{display:block;height:128vh;margin-bottom:calc(var(--header-height) - 100vh);position:relative;z-index:20;pointer-events:none}
+  .fx .portal{display:block;height:135vh;margin-bottom:calc(var(--header-height) - 100vh);position:relative;z-index:20;pointer-events:none}
   .portal__stage{position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));overflow:hidden;display:flex;align-items:center;background:var(--paper)}
+  .portal.is-done .portal__stage{visibility:hidden}
   .portal__inner{display:flex;flex-direction:column;align-items:center;gap:var(--sp-md)}
   /* font-size is a first guess (word ~3.55em wide); js/effects.js fits it to the container width */
   .portal__word{margin:0;font-family:var(--ff-heading);font-weight:900;line-height:1;white-space:nowrap;color:transparent;user-select:none;
@@ -28,7 +30,7 @@
 /* ---------- spiral gallery (home, projects) ---------- */
 .spiral__text{margin-bottom:var(--sp-lg)}
 .spiral__text .section__description{margin-top:var(--sp-xs)}
-.spiral__now{display:none}
+.spiral__now,.spiral__count,.spiral__rail{display:none}
 .spiral__track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:var(--sp-lg) var(--sp-md);list-style:none}
 .spiral__track a{display:grid;gap:.15rem;color:var(--ink);font-size:var(--fs-sm);line-height:1.4}
 .spiral__track img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--paper-2);margin-bottom:.35rem}
@@ -40,33 +42,30 @@
 .spiral__text .text-link{margin-top:var(--sp-sm)}
 @media (max-width:767px){.spiral__track{grid-template-columns:1fr 1fr;gap:var(--sp-md) .75rem}}
 @media (min-width:768px){
-  .fx .spiral{height:160vh}
+  .fx .spiral{height:170vh}
   .fx .spiral__stage{position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));
-    display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--sp-xl);align-items:center}
+    display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--sp-lg);align-items:center}
   .fx .spiral__text{margin:0}
-  .fx .spiral__now{display:grid;gap:.2rem;margin-top:var(--sp-md);padding-top:var(--sp-sm);border-top:1px solid var(--line);min-height:6.5em;font-size:var(--fs-sm);color:var(--muted)}
+  .fx .spiral__count{display:block;margin-top:var(--sp-lg);font-family:var(--ff-heading);font-weight:800;font-size:var(--fs-3xl);line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fx .spiral__count span{color:var(--ink)}
+  .fx .spiral__rail{display:block;position:relative;height:2px;margin-top:var(--sp-sm);background:var(--line)}
+  .fx .spiral__rail i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+  .fx .spiral__now{display:grid;gap:.2rem;margin-top:var(--sp-md);min-height:6.5em;font-size:var(--fs-sm);color:var(--muted)}
   .fx .spiral__now strong{font-family:var(--ff-heading);font-size:var(--fs-lg);color:var(--ink)}
   .fx .spiral__now [data-now=metric]{color:var(--accent);font-weight:600}
-  .fx .spiral__view{position:relative;height:100%;container-type:inline-size;perspective:1500px;overflow:hidden}
-  .fx .spiral__track{--w:36cqi;--r:calc(var(--w) * 1.3);--step:calc(var(--w) * .08);--turn:45deg;
-    display:block;position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;
-    transform:translateY(calc(var(--p,0) * (var(--n) - 1) * var(--step) * -1)) rotateY(calc(var(--p,0) * (var(--n) - 1) * var(--turn) * -1))}
-  .fx .spiral__track li{position:absolute;left:calc(var(--w) / -2);top:calc(var(--w) * -.36);width:var(--w);
-    transform:translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * var(--turn))) translateZ(var(--r));backface-visibility:hidden}
+  /* the helix fills the column (centred; the front card travels down it): 8 cards on one turn, each turned back to face the viewer (billboard), so all
+     are visible; depth comes from perspective plus --o (fade) and --pop (front card steps forward), set by JS */
+  .fx .spiral__view{position:relative;align-self:stretch;height:100%;container-type:size;perspective:900px;overflow:hidden}
+  .fx .spiral__track{--w:min(32cqi,56cqh);--r:calc(100cqi * .5 - var(--w) * .62);--step:calc(var(--w) * .3);--turn:45deg;--a:calc(var(--p,0) * (var(--n) - 1) * var(--turn));
+    display:block;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;
+    transform:rotateX(-8deg) translateY(calc((var(--n) - 1) * var(--step) * -.5)) rotateY(calc(var(--a) * -1))}
+  .fx .spiral__track li{position:absolute;left:calc(var(--w) / -2);top:calc(var(--w) * -.34);width:var(--w);
+    transform:translateY(calc(var(--i) * var(--step))) rotateY(calc(var(--i) * var(--turn))) translateZ(calc(var(--r) + var(--pop,0) * var(--w) * .3))
+      rotateY(calc(var(--a) - var(--i) * var(--turn)));opacity:var(--o,1)}
+  .fx .spiral__track li::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--veil,0);pointer-events:none}
+  .fx .spiral__track .spiral__name{display:none}
   .fx .spiral__track img{box-shadow:0 0 0 1px var(--line)}
   .fx .spiral__track .spiral__tag,.fx .spiral__track .spiral__metric{display:none}
-}
-
-/* ---------- gravity (home; physics on desktop only) ---------- */
-.gravity{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
-.gravity li{padding:.5rem .9rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--ff-heading);font-weight:700;font-size:var(--fs-sm);line-height:1.2}
-.gravity li:nth-child(3n+1){background:var(--accent);border-color:var(--accent);color:#fff}
-@media (min-width:768px){
-  .gravity li{font-size:var(--fs-xl);padding:.8rem 1.3rem;white-space:nowrap}
-  .fx .gravity{height:440px;align-content:flex-end;position:relative;overflow:hidden;border-bottom:1px solid var(--ink)}
-  .gravity.is-live{display:block;user-select:none;-webkit-user-select:none}
-  .gravity.is-live li{position:absolute;left:0;top:0;will-change:transform}
-  .gravity.is-drag li{cursor:grab}
 }
 
 /* ---------- photo tunnel (majaslapas-izstrade) ---------- */
@@ -76,10 +75,18 @@
 .tunnel__grid a{display:block;color:var(--ink);font-size:var(--fs-sm);line-height:1.35}
 .tunnel__grid img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--paper);margin-bottom:.4rem}
 .tunnel__grid a:hover span,.tunnel__grid a:focus-visible span{color:var(--accent);text-decoration:underline}
+.tunnel__end{display:grid;justify-items:center;gap:var(--sp-md);margin-top:var(--sp-xl);text-align:center}
+.tunnel__title{font-size:var(--fs-2xl);color:var(--ink)}
+.tunnel__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--sp-sm)}
+.tunnel__actions .btn--ghost{background:var(--paper)}
 .fx .tunnel.is-3d{height:260vh;padding:0}
 .fx .tunnel.is-3d .tunnel__stage{display:block;position:sticky;top:var(--header-height);height:calc(100vh - var(--header-height));overflow:hidden}
 .fx .tunnel.is-3d .tunnel__stage canvas{display:block;width:100%;height:100%}
 .fx .tunnel.is-3d .container{display:none}
+.tunnel.is-3d .tunnel__end{position:absolute;left:50%;top:50%;margin:0;padding:var(--sp-lg) var(--sp-xl);background:var(--paper);box-shadow:0 0 0 1px var(--line);
+  transform:translate(-50%,-50%) scale(calc(.94 + var(--end,0) * .06));opacity:var(--end,0);visibility:hidden;pointer-events:none}
+.tunnel.is-3d .tunnel__end.is-on{visibility:visible}
+.tunnel.is-3d .tunnel__end.is-live{pointer-events:auto}
 
 /* ---------- jelly (majaslapas-izstrade; var set per element by JS) ---------- */
 .fx .jelly{transform:skewY(var(--skew,0deg));transform-origin:50% 50%}
