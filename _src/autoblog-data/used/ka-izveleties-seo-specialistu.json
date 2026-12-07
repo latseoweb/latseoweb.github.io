@@ -1,0 +1,34 @@
+{
+ "izlase": {
+  "apraksts": "Rīgas un apkārtnes uzņēmumu mājaslapas no vismaz 10 nozarēm, pārbaudītas 2026. gada 11.–27. novembrī",
+  "periods": [
+   "2026-11-11",
+   "2026-11-27"
+  ],
+  "periods_teksts": "2026. gada 11.–27. novembrī",
+  "n_parbauditas_lapas": 207,
+  "n_nozares_ar_vismaz_10_lapam": 10,
+  "parbaude": "automātiska sākumlapas pārbaude un Google PageSpeed tests telefonam (laboratorijas mērījums)",
+  "ierobežojumi": [
+   "Google Business Profile (Google kartes profils): CRM to nepārbauda — nav datu.",
+   "Cik uzņēmumu nišā vispār nav mājaslapas: CRM glabā tikai atlasītos leadus, ne visu katalogu, tāpēc īpatsvaru nevar aprēķināt.",
+   "Tikai sākumlapa: apakšlapas nav pārbaudītas.",
+   "CMS zināms tikai lapām ar generator meta tagu."
+  ]
+ },
+ "dati": {},
+ "facts": [
+  {
+   "text": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26: „seo speciālists” 830 rādījumi (vidējā pozīcija 18), „seo aģentūra” 580 (pozīcija 40), „seo firma” 211 (pozīcija 8), „seo eksperts” 201, „seo uzņēmums” 105, „seo konsultācijas” 46 + 54.",
+   "source": "SEO rīka GSC dati, project_id=1 (autoblogs-temas.md #5)"
+  },
+  {
+   "text": "LatSEO ikmēneša SEO no 300 €/mēn. (bez PVN): tehniskais SEO, satura optimizācija, saišu veidošana, monitorings un ikmēneša atskaite.",
+   "source": "latseo.com/pakalpojumi-un-cenas/"
+  },
+  {
+   "text": "LatSEO SEO audits no 150 € (bez PVN): pilna mājaslapas tehniskā, satura un saišu profila analīze ar rekomendāciju sarakstu. Video audits 24 h laikā — 0 €.",
+   "source": "latseo.com/pakalpojumi-un-cenas/"
+  }
+ ]
+}
