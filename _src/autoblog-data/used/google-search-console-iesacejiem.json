@@ -1,0 +1,38 @@
+{
+ "izlase": {
+  "apraksts": "Rīgas un apkārtnes uzņēmumu mājaslapas no vismaz 10 nozarēm, pārbaudītas 2026. gada 11.–27. novembrī",
+  "periods": [
+   "2026-11-11",
+   "2026-11-27"
+  ],
+  "periods_teksts": "2026. gada 11.–27. novembrī",
+  "n_parbauditas_lapas": 207,
+  "n_nozares_ar_vismaz_10_lapam": 10,
+  "parbaude": "automātiska sākumlapas pārbaude un Google PageSpeed tests telefonam (laboratorijas mērījums)",
+  "ierobežojumi": [
+   "Google Business Profile (Google kartes profils): CRM to nepārbauda — nav datu.",
+   "Cik uzņēmumu nišā vispār nav mājaslapas: CRM glabā tikai atlasītos leadus, ne visu katalogu, tāpēc īpatsvaru nevar aprēķināt.",
+   "Tikai sākumlapa: apakšlapas nav pārbaudītas.",
+   "CMS zināms tikai lapām ar generator meta tagu."
+  ]
+ },
+ "dati": {},
+ "facts": [
+  {
+   "text": "latseo.com blogs, pēdējās 28 dienas līdz 2026-11-27: 2 174 rādījumi Google meklēšanā, 3 klikšķi.",
+   "source": "latseo.com Google Search Console (autoblogs-temas.md #6)"
+  },
+  {
+   "text": "Vaicājums „lokālais seo”: 1 482 rādījumi 90 dienās, vidējā pozīcija 9,1, 0 klikšķu.",
+   "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #6, #15)"
+  },
+  {
+   "text": "Audita vaicājumi 90 dienās: „seo audits” 957 rādījumi, „bezmaksas seo audits” 738 + 182, „mājaslapas audits” 317; vidējā pozīcija 12–20, 0 klikšķu.",
+   "source": "latseo.com Google Search Console, 90 dienas līdz 2026-11-26 (autoblogs-temas.md #1)"
+  },
+  {
+   "text": "Vaicājumu „google search console” Latvijā meklē vidēji 4 400 reizes mēnesī; 12 mēnešos pieprasījums audzis no 3 600 līdz 6 600 (okt. 2026).",
+   "source": "DataForSEO / Google Ads, pieprasīts 2026-11-27 (autoblogs-temas.md #6)"
+  }
+ ]
+}
