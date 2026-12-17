@@ -12,8 +12,14 @@
 <section class="page-hero">
   <div class="container">
     {{breadcrumbs}}
-<h1 class="page-title">Get in touch</h1>
-    <p class="lead">I reply within 24 hours — with first recommendations or an invitation to a short call. For a faster answer, call or message me on WhatsApp.</p>
+    <h1 class="page-title">Get in <span>touch</span></h1>
+    <div class="showcase">
+      <div class="showcase__art showcase__art--handset"><img src="/assets/images/handset.webp" width="1536" height="1024" alt=""></div>
+      <div class="showcase__copy">
+        <p class="lead">I reply within 24 hours — with first recommendations or an invitation to a short call. For a faster answer, call or message me on WhatsApp.</p>
+        <div class="page-hero__actions"><a href="tel:{{phone}}" class="btn btn--primary">{{phone_h}} {{arrow}}</a><a href="mailto:{{email}}" class="text-link">{{email}}</a></div>
+      </div>
+    </div>
   </div>
 </section>
 

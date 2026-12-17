@@ -11,8 +11,14 @@
 <section class="page-hero">
   <div class="container">
     {{breadcrumbs}}
-<h1 class="page-title">Sazinieties ar mani</h1>
-    <p class="lead">Atbildu 24 stundu laikā — ar pirmajiem ieteikumiem vai aicinājumu uz īsu sarunu. Ātrāk — zvaniet vai rakstiet WhatsApp.</p>
+    <h1 class="page-title">Sazinieties <span>ar mani</span></h1>
+    <div class="showcase">
+      <div class="showcase__art showcase__art--handset"><img src="/assets/images/handset.webp" width="1536" height="1024" alt=""></div>
+      <div class="showcase__copy">
+        <p class="lead">Atbildu 24 stundu laikā — ar pirmajiem ieteikumiem vai aicinājumu uz īsu sarunu. Ātrāk — zvaniet vai rakstiet WhatsApp.</p>
+        <div class="page-hero__actions"><a href="tel:{{phone}}" class="btn btn--primary">{{phone_h}} {{arrow}}</a><a href="mailto:{{email}}" class="text-link">{{email}}</a></div>
+      </div>
+    </div>
   </div>
 </section>
 

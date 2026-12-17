@@ -114,7 +114,7 @@
     // Scroll-to-top button click
     if (scrollTopBtn) {
       scrollTopBtn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       });
     }
   }
@@ -177,7 +177,7 @@
 
       window.scrollTo({
         top: targetPosition,
-        behavior: 'smooth'
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
       });
     });
   }

@@ -17,6 +17,7 @@ Run from the repo root:  python3 scripts/build.py
 Blog covers / OG images:  ~/.local/share/claude-seo/.venv/bin/python scripts/make_covers.py
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import pathlib
@@ -32,6 +33,8 @@ LINKEDIN = "https://www.linkedin.com/in/adrians-stankevics/"
 PHOTO = "/assets/images/adrians-stankevics.webp"
 FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
 TODAY = dt.date.today().isoformat()
+# Cache-busting by content, so a daily blog build does not rewrite every page
+ASSET_V = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("css/style.css", "js/main.js")}
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 
 ORG = {
@@ -40,7 +43,7 @@ ORG = {
     "name": "LatSEO",
     "legalName": "Baltic SEO, SIA",
     "url": f"{SITE}/",
-    "logo": f"{SITE}/assets/images/latseo-logo.png",
+    "logo": f"{SITE}/assets/images/latseo.svg",
     "image": f"{SITE}/assets/images/og-latseo.jpg",
     "description": "Mājaslapu izstrāde ar iebūvētu SEO un SEO pakalpojumi Rīgā.",
     "taxID": "40203749304",
@@ -232,7 +235,7 @@ def header(meta):
           f'<a href="{en_url}" class="header__lang-btn{"" if lv_on else " header__lang-btn--active"}" hreflang="en" lang="en"{"" if lv_on else " aria-current=\"true\""}>EN</a>')
     return f'''<header class="site-header" role="banner">
   <div class="header__inner">
-    <a href="{t["home"]}" class="header__logo" aria-label="{t["logo_aria"]}"><img src="/assets/images/latseo-logo.png" alt="LatSEO" class="header__logo-img" width="46" height="40"></a>
+    <a href="{t["home"]}" class="header__logo" aria-label="{t["logo_aria"]}"><img src="/assets/images/latseo.svg" alt="LatSEO" class="header__logo-img" width="162" height="40"></a>
     <nav class="header__nav" aria-label="{t["nav_aria"]}">
       <ul class="header__nav-list">{"".join(items)}</ul>
       <div class="header__lang-switch" role="group" aria-label="{t["lang_aria"]}">{sw}</div>
@@ -251,7 +254,7 @@ def header(meta):
 def landing_header(meta):
     t = T[meta["lang"]]
     return (f'<header class="site-header" role="banner"><div class="header__inner">'
-            f'<a href="{t["home"]}" class="header__logo" aria-label="{t["logo_aria"]}"><img src="/assets/images/latseo-logo.png" alt="LatSEO" class="header__logo-img" width="46" height="40"></a>'
+            f'<a href="{t["home"]}" class="header__logo" aria-label="{t["logo_aria"]}"><img src="/assets/images/latseo.svg" alt="LatSEO" class="header__logo-img" width="162" height="40"></a>'
             f'<a href="tel:{PHONE}" class="header__cta">{PHONE_H}</a></div></header>')
 
 
@@ -266,7 +269,7 @@ def footer(lang):
   <div class="container">
     <div class="footer__grid">
       <div>
-        <a href="{t["home"]}" class="header__logo" aria-label="LatSEO"><img src="/assets/images/latseo-logo.png" alt="LatSEO" class="header__logo-img" width="46" height="40" loading="lazy"></a>
+        <a href="{t["home"]}" class="header__logo" aria-label="LatSEO"><img src="/assets/images/latseo-dark.svg" alt="LatSEO" class="header__logo-img" width="166" height="46" loading="lazy"></a>
         <p class="footer__brand-text">{t["foot_brand"]}</p>
         <p class="footer__legal">{t["foot_legal"]}</p>
       </div>
@@ -344,7 +347,7 @@ def head(meta, graph):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v={TODAY}">{meta.get("head_extra", "")}
+  <link rel="stylesheet" href="/css/style.css?v={ASSET_V["css/style.css"]}">{meta.get("head_extra", "")}
   <script type="application/ld+json">
 {schema}
   </script>
@@ -464,7 +467,7 @@ def render(meta, schema_extra=()):
         body = body.replace("{{breadcrumbs}}", breadcrumbs_html(crumbs, lang))
     body = expand_tokens(body, lang)
     hdr = header(meta) if meta.get("chrome", "full") == "full" else landing_header(meta)
-    scripts = f'<script src="/js/main.js?v={TODAY}" defer></script>' + meta.get("scripts", "")
+    scripts = f'<script src="/js/main.js?v={ASSET_V["js/main.js"]}" defer></script>' + meta.get("scripts", "")
     page = head(meta, graph) + hdr + '\n<main id="main-content">\n' + body.strip() + "\n</main>\n" + footer(lang) + "\n" + scripts + "\n</body>\n</html>\n"
     f = out_file(path)
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -492,10 +495,27 @@ def cover_of(p):
     return c if (ROOT / c.lstrip("/")).exists() else "/assets/images/og-latseo.jpg"
 
 
+def article_art(post):
+    """Use a studio object in the layout, keeping the social sharing cover separate."""
+    slug = slug_of(post)
+    topics = (
+        ("video", ("video", "aiz-kadra")),
+        ("camera", ("google-business-profile",)),
+        ("compass", ("local-seo", "lokalais-seo")),
+        ("calculator", ("cenu", "pricing")),
+        ("computer", ("website", "majaslapa")),
+        ("wrench", ("indexing", "indeksacija")),
+        ("typewriter", ("keywords", "atslegvardi")),
+        ("links", ("7-seo", "first-seo")),
+    )
+    obj = next((name for name, keys in topics if any(k in slug for k in keys)), "search")
+    return f"/assets/images/studio/{obj}.webp"
+
+
 def post_card(p, feature=False):
     t = T[p["lang"]]
     return (f'<a class="post-card{" post-card--feature" if feature else ""}" href="{p["path"]}">'
-            f'<img class="post-card__cover" src="{cover_of(p)}" alt="" width="1200" height="630" loading="lazy">'
+            f'<img class="post-card__cover" src="{article_art(p)}" alt="" width="430" height="430" loading="lazy">'
             f'<span class="post-card__body"><span class="post-card__meta">{esc(p["category"])} · {fmt_date(p["date"], p["lang"])}</span>'
             f'<span class="post-card__title">{p["h1"]}</span><span class="post-card__excerpt">{esc(p["description"])}</span>'
             f'<span class="post-card__more">{t["read_more"]}</span></span></a>')
@@ -521,12 +541,15 @@ def render_post(m, posts):
     upd = f'<span>{t["updated"]}: <time datetime="{dmod}">{fmt_date(dmod, lang)}</time></span>' if dmod != m["date"] else ""
     about_href, about_txt = t["about_link"]
     m["body"] = f'''<article>
-<header class="article-head container">
+<header class="article-head"><div class="container">
   {{{{breadcrumbs}}}}
-  <h1>{m["h1"]}</h1>
+  <div class="article-intro">
+  <div><h1>{m["h1"]}</h1>
   <p class="article-meta"><span>{esc(m["category"])}</span><span>{t["author"]}: <a href="{about_href}">Adrians Stankevičs</a></span><span>{t["published"]}: <time datetime="{m["date"]}">{fmt_date(m["date"], lang)}</time></span>{upd}<span>{mins} {t["read"]}</span></p>
-</header>
-<div class="container"><img class="article-cover" src="{cover}" alt="{esc(strip_tags(m["h1"]))}" width="1200" height="630"></div>
+  </div>
+  <img src="{article_art(m)}" alt="" width="430" height="430">
+  </div>
+</div></header>
 <div class="container article-layout">
   <div class="article-body">
 {body.strip()}
@@ -552,8 +575,8 @@ def render_blog_index(posts, lang):
     cards = post_card(posts[0], True) + "".join(post_card(p) for p in posts[1:])
     meta = {"lang": lang, "path": t["blog"], "title": t["blog_title"], "description": t["blog_desc"],
             "crumbs": [(t["home"], t["home_label"]), (t["blog"], t["blog_label"])], "page_type": "CollectionPage",
-            "body": f'''<section class="page-hero"><div class="container">{{{{breadcrumbs}}}}
-<h1 class="page-title">{t["blog_h1"]}</h1>
+            "body": f'''<section class="page-hero journal"><div class="container">{{{{breadcrumbs}}}}
+<h1 class="page-title">{t["blog_h1"].replace("SEO", "<span>SEO</span>")}</h1>
 <p class="lead">{t["blog_lead"]}</p></div></section>
 <section class="section"><div class="container"><div class="blog-grid">{cards}</div></div></section>'''}
     if lang == "lv":

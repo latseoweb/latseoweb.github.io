@@ -68,19 +68,38 @@
   ]
 }
 -->
-<section class="page-hero">
+<section class="page-hero workshop">
+  <div class="workshop__track">
+  <div class="workshop__pin">
   <div class="container">
     {{breadcrumbs}}
-    <div class="page-hero__grid">
-      <div>
-<h1 class="page-title">Website development with built-in SEO</h1>
-        <p class="lead">I build one-page websites, business websites and online stores in Riga and across Latvia that are ready for Google Search from launch day. Prices are published, and you own the code and the domain.</p>
+    <div class="showcase">
+      <div class="assembly">
+        <div class="assembly__model" aria-hidden="true">
+          <div class="plane draft"><div></div><i></i><b></b></div>
+          <div class="plane layout"><i></i><b></b></div>
+          <div class="plane finished"><img src="/assets/images/work/laser.webp" width="960" height="600" alt=""></div>
+        </div>
+        <div class="assembly__controls">
+          <button type="button" aria-pressed="false">01 Layers</button>
+          <button type="button" aria-pressed="false">02 Sketch</button>
+          <button type="button" aria-pressed="false">03 Live site</button>
+        </div>
+      </div>
+      <div class="showcase__copy">
+        <h1 class="page-title">Website development <span>with built-in SEO</span></h1>
+        <p class="lead">I build websites and online stores for businesses in Latvia. Before I draw the first sketch, I research how customers search for your services on Google. You own the code and domain.</p>
         <div class="page-hero__actions">
           <a href="#calculator" class="btn btn--primary btn--lg">Calculate price {{arrow}}</a>
           <a href="#projekti" class="btn btn--ghost btn--lg">View projects</a>
         </div>
       </div>
-      <aside class="page-hero__aside" aria-label="Prices at a glance">
+    </div>
+  </div>
+  </div>
+  </div>
+  <div class="container">
+    <aside class="page-hero__aside" aria-label="Prices at a glance">
         <dl>
           <div><dt>One-page website</dt><dd>from €449<small>3–5 working days</small></dd></div>
           <div><dt>Business website</dt><dd>from €799<small>2–4 weeks</small></dd></div>
@@ -88,9 +107,9 @@
         </dl>
         <p class="small muted" style="margin-top:1rem">All prices excl. VAT.</p>
       </aside>
-    </div>
   </div>
 </section>
+<script defer src="/js/assembly.js"></script>
 
 <section class="section section--white" aria-labelledby="types-title">
   <div class="container">
