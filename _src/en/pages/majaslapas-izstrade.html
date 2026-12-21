@@ -6,7 +6,7 @@
   "title": "Website development in Riga with SEO — from €449 | LatSEO",
   "description": "Website development in Riga with built-in SEO: one-page site from €449, business website from €799, online store from €1,299 (excl. VAT). Price calculator.",
   "crumbs": [["/en/", "Home"], ["/en/majaslapas-izstrade/", "Website development"]],
-  "head_extra": "<link rel=\"stylesheet\" href=\"/css/workshop.css\">",
+  "head_extra": "<link rel=\"stylesheet\" href=\"/css/workshop.css?v=2\">",
   "modified": "2026-12-21",
   "scripts": "<script src=\"/js/calculator.js?v=2\" defer></script>",
   "schema": [
@@ -123,8 +123,7 @@
   </div>
   </div>
 </section>
-<script defer src="/js/assembly.js?v=2"></script>
-<script defer src="/js/portfolio.js"></script>
+<script defer src="/js/assembly.js?v=3"></script>
 <script defer src="/js/journey.js"></script>
 
 <section class="section formats" aria-labelledby="types-title">
@@ -134,28 +133,28 @@
       <div class="formats__list">
         <details name="site-type" data-package="vizitkarte" open>
           <summary>One-page website<span>from €449</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Up to five sections on one page. Customers can quickly find your services, opening hours and phone number.</p>
             <a class="text-link" href="#calculator">Calculate price {{arrow}}</a> <small>3–5 working days</small>
           </div>
         </details>
         <details name="site-type" data-package="bizness">
           <summary>Business website<span>from €799</span></summary>
-          <div>
+          <div class="format-copy">
             <p>A dedicated page for each service. Unlimited sections leave room for projects, your team and a blog.</p>
             <a class="text-link" href="#calculator">Calculate price {{arrow}}</a> <small>2–4 weeks</small>
           </div>
         </details>
         <details name="site-type" data-package="veikals">
           <summary>Online store<span>from €1,299</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Customers can browse a catalogue, add products to the cart and check out. Payment integration is included.</p>
             <a class="text-link" href="#calculator">Calculate price {{arrow}}</a> <small>By agreement</small>
           </div>
         </details>
         <details name="site-type" data-package="landing" data-need="Landing page">
           <summary>Landing page<span>On request</span></summary>
-          <div>
+          <div class="format-copy">
             <p>One page for a single offer. An ad can lead straight to a course description and registration form. <a class="link" href="https://maropro.lv/" target="_blank" rel="noopener">maropro.lv ↗</a></p>
             <a class="text-link" href="#get-quote">Request a price {{arrow}}</a>
           </div>
@@ -164,38 +163,90 @@
       </div>
       <div class="samples" hidden>
         <div class="samples__stage">
-          <div class="samples__browser" aria-hidden="true">
+          <div class="samples__browser" role="group" aria-label="Interactive website example">
             <div class="sample sample--vizitkarte">
-              <div class="sample__nav">FOTO / 35<span></span></div>
-              <div class="sample__content">
-                <div><b>Camera<br>repairs</b><span>Call us ↗</span></div>
+              <div class="repair-brand"><i></i> FOTO / 35 <span>Central Riga</span></div>
+              <div class="repair-card">
+                <div>
+                  <b>Camera<br>repairs</b>
+                  <button type="button" aria-expanded="false" aria-controls="repair-hours">Opening hours</button>
+                </div>
                 <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+              <div class="repair-info" aria-live="polite">
+                <span>Diagnostics</span><span>Cleaning</span><span>Repairs</span>
+                <span id="repair-hours" hidden>Mon–Fri 10–18 · Sat 10–14 · Sun closed</span>
               </div>
             </div>
             <div class="sample sample--bizness" hidden>
-              <div class="sample__nav">STUDIO / 12<span></span></div>
-              <div class="sample__content">
-                <div><b>Brand<br>writing</b><span>Services ↗</span></div>
-                <img src="/assets/images/studio/typewriter.webp" width="430" height="430" loading="lazy" alt="">
+              <div class="studio-menu">
+                <b>Studio <i>12</i></b>
+                <button type="button" aria-pressed="true">Services</button>
+                <button type="button" aria-pressed="false">Projects</button>
+                <button type="button" aria-pressed="false">Team</button>
+              </div>
+              <div class="studio-pages" aria-live="polite">
+                <div>
+                  <b>Brand writing</b>
+                  <img src="/assets/images/studio/typewriter.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Brand voice</span>
+                  <span>02　Website copy</span>
+                  <span>03　Ad campaigns</span>
+                </div>
+                <div hidden>
+                  <b>Projects</b>
+                  <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Foto / 35 · Website</span>
+                  <span>02　Retro · Catalogue</span>
+                  <span>03　Kadrs · Campaign</span>
+                </div>
+                <div hidden>
+                  <b>Team</b>
+                  <img src="/assets/images/studio/compass.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Elza · Strategy</span>
+                  <span>02　Kārlis · Copy</span>
+                  <span>03　Marta · Editing</span>
+                </div>
               </div>
             </div>
             <div class="sample sample--veikals" hidden>
-              <div class="sample__nav">RETRO / PC<span></span></div>
-              <div class="sample__content">
-                <div><b>Retro<br>computer</b><span>Add to cart ↗</span></div>
-                <img src="/assets/images/studio/computer.webp" width="430" height="430" loading="lazy" alt="">
+              <div class="shop-brand">Retro<em>+</em><span>Cart (<output>0</output>)</span></div>
+              <b>Vintage tech</b>
+              <div class="shop-products" role="group" aria-label="Add to or remove from cart">
+                <button type="button" data-cost="149" aria-pressed="false">
+                  <img src="/assets/images/studio/computer.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Computer<b>€149</b></span>
+                </button>
+                <button type="button" data-cost="89" aria-pressed="false">
+                  <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Camera<b>€89</b></span>
+                </button>
+                <button type="button" data-cost="25" aria-pressed="false">
+                  <img src="/assets/images/studio/calculator.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Calculator<b>€25</b></span>
+                </button>
               </div>
+              <div class="shop-total">Total<output>€0</output></div>
             </div>
             <div class="sample sample--landing" hidden>
-              <div class="sample__nav">VIDEO / 01<span></span></div>
-              <div class="sample__content">
-                <div><b>Filming<br>course</b><span>Sign up ↗</span></div>
+              <div class="course-brand"><i></i> KADRS　/　WORKSHOP</div>
+              <div class="course-poster">
+                <b>Film like<br>a director</b>
                 <img src="/assets/images/studio/video.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+              <div class="course-signup">
+                <span>Riga · 3 hours</span>
+                <button type="button" aria-expanded="false" aria-controls="course-slots">Choose a time ↗</button>
+              </div>
+              <div class="course-slots" id="course-slots" hidden>
+                <button type="button" aria-pressed="false">Saturday 10.00</button>
+                <button type="button" aria-pressed="false">Sunday 14.00</button>
               </div>
             </div>
           </div>
         </div>
         <div class="samples__devices" role="group" aria-label="Example screen size">
+          <span>Try the demo</span>
           <button type="button" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Desktop</button>
           <button type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M10 19h4"/></svg>Phone</button>
         </div>
@@ -204,37 +255,27 @@
   </div>
 </section>
 
-<section class="section portfolio" id="projekti" aria-labelledby="work-title">
+<section class="section section--ink work-index" id="projekti" aria-labelledby="work-title">
   <div class="container">
     <div class="section__header section__header--row">
-      <div>
-        <h2 class="section__title" id="work-title">Projects and results</h2>
-      </div>
-      <div class="finishes" role="group" aria-label="Computer colour">
-        <button type="button" data-finish="#21644b" aria-pressed="true" aria-label="Forest green" title="Forest green"></button>
-        <button type="button" data-finish="#ede6ca" aria-pressed="false" aria-label="Ivory" title="Ivory"></button>
-        <button type="button" data-finish="#ec572a" aria-pressed="false" aria-label="Tangerine" title="Tangerine"></button>
-      </div>
+      <h2 class="section__title" id="work-title">Projects and results</h2>
       <a href="/en/projekti/" class="text-link">All projects {{arrow}}</a>
     </div>
-    <div class="exhibit">
-      <div class="terminal" aria-hidden="true"><canvas></canvas><img class="terminal__still" alt="" hidden></div>
-      <div class="proof-grid" aria-live="polite">
-      {{project:tehnologijuakademija}}
-      {{project:lazergriezeji}}
-      {{project:cncfrezes}}
-      {{project:3dpakalpojumi}}
-      {{project:cncpakalpojumi}}
-      {{project:bratus}}
-    </div>
-      <div class="channels">
-        <button type="button" aria-label="Previous project">←</button>
-        <span class="channel-number"></span>
-        <button type="button" aria-label="Next project">→</button>
-        <a href="#calculator">Price ↓</a>
+    <div class="work-index__grid">
+      <div class="proof-grid" id="work-preview" aria-live="polite">
+        {{project:tehnologijuakademija}}
+        {{project:lazergriezeji}}
+        {{project:cncfrezes}}
+        {{project:3dpakalpojumi}}
+        {{project:cncpakalpojumi}}
+        {{project:bratus}}
+      </div>
+      <div class="work-index__list" hidden>
+        <div class="work-index__head"><span>Project</span><span>Google clicks</span></div>
+        <div class="work-index__choices" role="group" aria-label="Select a project to preview"></div>
       </div>
     </div>
-    <p class="portfolio__note">Google Search Console clicks from 24 July to 21 October 2026 compared with the previous 90 days.</p>
+    <p class="work-index__note">Google Search Console clicks from 24 July to 21 October 2026 compared with the previous 90 days.</p>
   </div>
 </section>
 

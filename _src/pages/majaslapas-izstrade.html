@@ -14,7 +14,7 @@
       "Mājaslapu izstrāde"
     ]
   ],
-  "head_extra": "<link rel=\"stylesheet\" href=\"/css/workshop.css\">",
+  "head_extra": "<link rel=\"stylesheet\" href=\"/css/workshop.css?v=2\">",
   "scripts": "<script src=\"/js/calculator.js?v=2\" defer></script>",
   "schema": [
     {
@@ -131,8 +131,7 @@
   </div>
   </div>
 </section>
-<script defer src="/js/assembly.js?v=2"></script>
-<script defer src="/js/portfolio.js"></script>
+<script defer src="/js/assembly.js?v=3"></script>
 <script defer src="/js/journey.js"></script>
 
 <section class="section formats" aria-labelledby="types-title">
@@ -142,28 +141,28 @@
       <div class="formats__list">
         <details name="site-type" data-package="vizitkarte" open>
           <summary>Vizītkartes lapa<span>no 449 €</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Līdz piecām sadaļām vienā lapā. Klients ātri atrod Jūsu pakalpojumus, darba laiku un tālruņa numuru.</p>
             <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>3–5 darba dienas</small>
           </div>
         </details>
         <details name="site-type" data-package="bizness">
           <summary>Uzņēmuma mājaslapa<span>no 799 €</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Katram pakalpojumam sava lapa. Sadaļu skaits nav ierobežots, tāpēc ir vieta arī projektiem, komandai un blogam.</p>
             <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>2–4 nedēļas</small>
           </div>
         </details>
         <details name="site-type" data-package="veikals">
           <summary>Interneta veikals<span>no 1 299 €</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Pircējs pārlūko katalogu, ieliek preci grozā un norēķinās turpat veikalā. Cenā ietilpst maksājumu pieslēgšana.</p>
             <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>Pēc vienošanās</small>
           </div>
         </details>
         <details name="site-type" data-package="landing" data-need="Landing lapa">
           <summary>Kampaņas lapa<span>Pēc pieprasījuma</span></summary>
-          <div>
+          <div class="format-copy">
             <p>Kampaņas jeb landing lapa ved no reklāmas uz vienu piedāvājumu. Piemēram, uz kursa aprakstu ar pieteikuma formu. <a class="link" href="https://maropro.lv/" target="_blank" rel="noopener">maropro.lv ↗</a></p>
             <a class="text-link" href="#pieteikties">Pieprasīt cenu {{arrow}}</a>
           </div>
@@ -172,38 +171,90 @@
       </div>
       <div class="samples" hidden>
         <div class="samples__stage">
-          <div class="samples__browser" aria-hidden="true">
+          <div class="samples__browser" role="group" aria-label="Interaktīvs mājaslapas piemērs">
             <div class="sample sample--vizitkarte">
-              <div class="sample__nav">FOTO / 35<span></span></div>
-              <div class="sample__content">
-                <div><b>Kameru<br>remonts</b><span>Zvanīt ↗</span></div>
+              <div class="repair-brand"><i></i> FOTO / 35 <span>Rīga · Centrs</span></div>
+              <div class="repair-card">
+                <div>
+                  <b>Kameru<br>remonts</b>
+                  <button type="button" aria-expanded="false" aria-controls="repair-hours">Darba laiks</button>
+                </div>
                 <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+              <div class="repair-info" aria-live="polite">
+                <span>Diagnostika</span><span>Tīrīšana</span><span>Remonts</span>
+                <span id="repair-hours" hidden>P.–Pk. 10–18 · S. 10–14 · Sv. slēgts</span>
               </div>
             </div>
             <div class="sample sample--bizness" hidden>
-              <div class="sample__nav">STUDIO / 12<span></span></div>
-              <div class="sample__content">
-                <div><b>Teksti<br>zīmoliem</b><span>Pakalpojumi ↗</span></div>
-                <img src="/assets/images/studio/typewriter.webp" width="430" height="430" loading="lazy" alt="">
+              <div class="studio-menu">
+                <b>Studio <i>12</i></b>
+                <button type="button" aria-pressed="true">Pakalpojumi</button>
+                <button type="button" aria-pressed="false">Projekti</button>
+                <button type="button" aria-pressed="false">Komanda</button>
+              </div>
+              <div class="studio-pages" aria-live="polite">
+                <div>
+                  <b>Teksti zīmoliem</b>
+                  <img src="/assets/images/studio/typewriter.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Zīmola valoda</span>
+                  <span>02　Mājaslapu saturs</span>
+                  <span>03　Reklāmas kampaņas</span>
+                </div>
+                <div hidden>
+                  <b>Projekti</b>
+                  <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Foto / 35 · Mājaslapa</span>
+                  <span>02　Retro · Katalogs</span>
+                  <span>03　Kadrs · Kampaņa</span>
+                </div>
+                <div hidden>
+                  <b>Komanda</b>
+                  <img src="/assets/images/studio/compass.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>01　Elza · Stratēģija</span>
+                  <span>02　Kārlis · Teksti</span>
+                  <span>03　Marta · Redakcija</span>
+                </div>
               </div>
             </div>
             <div class="sample sample--veikals" hidden>
-              <div class="sample__nav">RETRO / PC<span></span></div>
-              <div class="sample__content">
-                <div><b>Retro<br>dators</b><span>Grozā ↗</span></div>
-                <img src="/assets/images/studio/computer.webp" width="430" height="430" loading="lazy" alt="">
+              <div class="shop-brand">Retro<em>+</em><span>Grozs (<output>0</output>)</span></div>
+              <b>Lietota tehnika</b>
+              <div class="shop-products" role="group" aria-label="Pievienot grozam vai izņemt no tā">
+                <button type="button" data-cost="149" aria-pressed="false">
+                  <img src="/assets/images/studio/computer.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Dators<b>149 €</b></span>
+                </button>
+                <button type="button" data-cost="89" aria-pressed="false">
+                  <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Kamera<b>89 €</b></span>
+                </button>
+                <button type="button" data-cost="25" aria-pressed="false">
+                  <img src="/assets/images/studio/calculator.webp" width="430" height="430" loading="lazy" alt="">
+                  <span>Kalkulators<b>25 €</b></span>
+                </button>
               </div>
+              <div class="shop-total">Kopā<output>0 €</output></div>
             </div>
             <div class="sample sample--landing" hidden>
-              <div class="sample__nav">VIDEO / 01<span></span></div>
-              <div class="sample__content">
-                <div><b>Filmēšanas<br>kurss</b><span>Pieteikties ↗</span></div>
+              <div class="course-brand"><i></i> KADRS　/　MEISTARKLASE</div>
+              <div class="course-poster">
+                <b>Filmē<br>kā režisors</b>
                 <img src="/assets/images/studio/video.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+              <div class="course-signup">
+                <span>Rīga · 3 stundas</span>
+                <button type="button" aria-expanded="false" aria-controls="course-slots">Izvēlēties laiku ↗</button>
+              </div>
+              <div class="course-slots" id="course-slots" hidden>
+                <button type="button" aria-pressed="false">Sestdien 10.00</button>
+                <button type="button" aria-pressed="false">Svētdien 14.00</button>
               </div>
             </div>
           </div>
         </div>
         <div class="samples__devices" role="group" aria-label="Piemēra ekrāna izmērs">
+          <span>Izmēģiniet piemēru</span>
           <button type="button" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Dators</button>
           <button type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M10 19h4"/></svg>Telefons</button>
         </div>
@@ -212,37 +263,27 @@
   </div>
 </section>
 
-<section class="section portfolio" id="projekti" aria-labelledby="work-title">
+<section class="section section--ink work-index" id="projekti" aria-labelledby="work-title">
   <div class="container">
     <div class="section__header section__header--row">
-      <div>
-        <h2 class="section__title" id="work-title">Darbi un rezultāti</h2>
-      </div>
-      <div class="finishes" role="group" aria-label="Datora krāsa">
-        <button type="button" data-finish="#21644b" aria-pressed="true" aria-label="Meža zaļš" title="Meža zaļš"></button>
-        <button type="button" data-finish="#ede6ca" aria-pressed="false" aria-label="Ziloņkaula balts" title="Ziloņkaula balts"></button>
-        <button type="button" data-finish="#ec572a" aria-pressed="false" aria-label="Oranžs" title="Oranžs"></button>
-      </div>
+      <h2 class="section__title" id="work-title">Darbi un rezultāti</h2>
       <a href="/projekti/" class="text-link">Visi projekti {{arrow}}</a>
     </div>
-    <div class="exhibit">
-      <div class="terminal" aria-hidden="true"><canvas></canvas><img class="terminal__still" alt="" hidden></div>
-      <div class="proof-grid" aria-live="polite">
-      {{project:tehnologijuakademija}}
-      {{project:lazergriezeji}}
-      {{project:cncfrezes}}
-      {{project:3dpakalpojumi}}
-      {{project:cncpakalpojumi}}
-      {{project:bratus}}
-    </div>
-      <div class="channels">
-        <button type="button" aria-label="Iepriekšējais projekts">←</button>
-        <span class="channel-number"></span>
-        <button type="button" aria-label="Nākamais projekts">→</button>
-        <a href="#kalkulators">Cena ↓</a>
+    <div class="work-index__grid">
+      <div class="proof-grid" id="work-preview" aria-live="polite">
+        {{project:tehnologijuakademija}}
+        {{project:lazergriezeji}}
+        {{project:cncfrezes}}
+        {{project:3dpakalpojumi}}
+        {{project:cncpakalpojumi}}
+        {{project:bratus}}
+      </div>
+      <div class="work-index__list" hidden>
+        <div class="work-index__head"><span>Projekts</span><span>Klikšķi no Google</span></div>
+        <div class="work-index__choices" role="group" aria-label="Izvēlieties projekta priekšskatījumu"></div>
       </div>
     </div>
-    <p class="portfolio__note">Google Search Console dati par klikšķiem no 24.07. līdz 21.10.2026. salīdzinājumā ar iepriekšējām 90 dienām.</p>
+    <p class="work-index__note">Google Search Console dati par klikšķiem no 24.07. līdz 21.10.2026. salīdzinājumā ar iepriekšējām 90 dienām.</p>
   </div>
 </section>
 
