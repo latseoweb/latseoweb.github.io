@@ -14,6 +14,7 @@
       "Mājaslapu izstrāde"
     ]
   ],
+  "head_extra": "<link rel=\"stylesheet\" href=\"/css/workshop.css\">",
   "scripts": "<script src=\"/js/calculator.js?v=2\" defer></script>",
   "schema": [
     {
@@ -74,7 +75,7 @@
       }
     }
   ],
-  "modified": "2026-10-23"
+  "modified": "2026-12-21"
 }
 -->
 <section class="page-hero workshop">
@@ -84,20 +85,42 @@
     {{breadcrumbs}}
     <div class="showcase">
       <div class="assembly">
-        <div class="assembly__model" aria-hidden="true">
-          <div class="plane draft"><div></div><i></i><b></b></div>
-          <div class="plane layout"><i></i><b></b></div>
-          <div class="plane finished"><img src="/assets/images/work/laser.webp" width="960" height="600" alt=""></div>
+        <div class="assembly__art" aria-hidden="true">
+          <div class="assembly__model">
+            <div class="plane source-layer">
+              <code>&lt;main&gt;<br>　&lt;section&gt;<br>　　&lt;h1&gt;<em>Profesionālas lāzergriešanas iekārtas</em>&lt;/h1&gt;<br>　　&lt;img alt=<em>"Lāzergriešanas galva"</em>&gt;<br>　　&lt;a href=<em>"#kontakti"</em>&gt;Pieteikt konsultāciju&lt;/a&gt;<br>　&lt;/section&gt;<br>&lt;/main&gt;</code>
+            </div>
+            <div class="plane blueprint">
+              <img src="/assets/images/laser-sketch.svg" width="960" height="600" alt="">
+            </div>
+            <div class="plane finished">
+              <img src="/assets/images/work/laser.webp" width="960" height="600" fetchpriority="high" alt="">
+            </div>
+            <div class="dimensions"><span>960 px</span><span>600 px</span></div>
+            <div class="inspection">
+              <span class="inspection__title">title · Lāzeriekārtas Latvijā</span>
+              <span class="inspection__heading">H1</span>
+              <span class="inspection__image">alt · Lāzergriešanas galva</span>
+            </div>
+            <div class="sweep"></div>
+          </div>
         </div>
-        <div class="assembly__controls">
+        <div class="assembly__controls" role="group" aria-label="Mājaslapas izstrādes posmi">
           <button type="button" aria-pressed="false">01 Slāņi</button>
           <button type="button" aria-pressed="false">02 Skice</button>
-          <button type="button" aria-pressed="false">03 Gatava lapa</button>
+          <button type="button" aria-pressed="false">03 SEO</button>
+          <button type="button" aria-pressed="false">04 Gatava lapa</button>
+        </div>
+        <div class="assembly__notes" aria-live="polite">
+          <span>Izvēlieties posmu, lai redzētu, kā top lapa.</span>
+          <span>Skicē iezīmēju virsrakstu, produkta attēlu un pieteikuma pogu.</span>
+          <span>Pievienoju lapas nosaukumu, galveno virsrakstu un attēla aprakstu.</span>
+          <span>Gatavajā lapā klients var pieteikt konsultāciju.</span>
         </div>
       </div>
       <div class="showcase__copy">
         <h1 class="page-title">Mājaslapu izstrāde <span>ar iebūvētu SEO</span></h1>
-        <p class="lead">Izstrādāju mājaslapas un e-veikalus Latvijas uzņēmumiem. Pirms zīmēju pirmo skici, izpētu, kā klienti meklē Jūsu pakalpojumus Google. Kods un domēns pieder Jums.</p>
+        <p class="lead">Veidoju mājaslapas un e-veikalus Latvijas uzņēmumiem. Jau pirms pirmās skices izpētu, kā klienti meklē Jūsu pakalpojumus Google. Kods un domēns pieder Jums.</p>
         <div class="page-hero__actions">
           <a href="#kalkulators" class="btn btn--primary btn--lg">Aprēķināt cenu {{arrow}}</a>
           <a href="#projekti" class="btn btn--ghost btn--lg">Skatīt projektus</a>
@@ -107,60 +130,104 @@
   </div>
   </div>
   </div>
+</section>
+<script defer src="/js/assembly.js?v=2"></script>
+<script defer src="/js/portfolio.js"></script>
+<script defer src="/js/journey.js"></script>
+
+<section class="section formats" aria-labelledby="types-title">
   <div class="container">
-    <aside class="page-hero__aside" aria-label="Cenas īsumā">
-        <dl>
-          <div><dt>Vizītkartes lapa</dt><dd>no 449 €<small>3–5 darba dienas</small></dd></div>
-          <div><dt>Uzņēmuma mājaslapa</dt><dd>no 799 €<small>2–4 nedēļas</small></dd></div>
-          <div><dt>Interneta veikals</dt><dd>no 1 299 €<small>termiņš pēc apjoma</small></dd></div>
-        </dl>
-        <p class="small muted" style="margin-top:1rem">Visas cenas bez PVN.</p>
-      </aside>
+    <h2 class="section__title" id="types-title">Kāda mājaslapa Jums derēs?</h2>
+    <div class="formats__grid">
+      <div class="formats__list">
+        <details name="site-type" data-package="vizitkarte" open>
+          <summary>Vizītkartes lapa<span>no 449 €</span></summary>
+          <div>
+            <p>Līdz piecām sadaļām vienā lapā. Klients ātri atrod Jūsu pakalpojumus, darba laiku un tālruņa numuru.</p>
+            <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>3–5 darba dienas</small>
+          </div>
+        </details>
+        <details name="site-type" data-package="bizness">
+          <summary>Uzņēmuma mājaslapa<span>no 799 €</span></summary>
+          <div>
+            <p>Katram pakalpojumam sava lapa. Sadaļu skaits nav ierobežots, tāpēc ir vieta arī projektiem, komandai un blogam.</p>
+            <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>2–4 nedēļas</small>
+          </div>
+        </details>
+        <details name="site-type" data-package="veikals">
+          <summary>Interneta veikals<span>no 1 299 €</span></summary>
+          <div>
+            <p>Pircējs pārlūko katalogu, ieliek preci grozā un norēķinās turpat veikalā. Cenā ietilpst maksājumu pieslēgšana.</p>
+            <a class="text-link" href="#kalkulators">Aprēķināt cenu {{arrow}}</a> <small>Pēc vienošanās</small>
+          </div>
+        </details>
+        <details name="site-type" data-package="landing" data-need="Landing lapa">
+          <summary>Kampaņas lapa<span>Pēc pieprasījuma</span></summary>
+          <div>
+            <p>Kampaņas jeb landing lapa ved no reklāmas uz vienu piedāvājumu. Piemēram, uz kursa aprakstu ar pieteikuma formu. <a class="link" href="https://maropro.lv/" target="_blank" rel="noopener">maropro.lv ↗</a></p>
+            <a class="text-link" href="#pieteikties">Pieprasīt cenu {{arrow}}</a>
+          </div>
+        </details>
+        <p class="small muted">Visas cenas bez PVN.</p>
+      </div>
+      <div class="samples" hidden>
+        <div class="samples__stage">
+          <div class="samples__browser" aria-hidden="true">
+            <div class="sample sample--vizitkarte">
+              <div class="sample__nav">FOTO / 35<span></span></div>
+              <div class="sample__content">
+                <div><b>Kameru<br>remonts</b><span>Zvanīt ↗</span></div>
+                <img src="/assets/images/studio/camera.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+            </div>
+            <div class="sample sample--bizness" hidden>
+              <div class="sample__nav">STUDIO / 12<span></span></div>
+              <div class="sample__content">
+                <div><b>Teksti<br>zīmoliem</b><span>Pakalpojumi ↗</span></div>
+                <img src="/assets/images/studio/typewriter.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+            </div>
+            <div class="sample sample--veikals" hidden>
+              <div class="sample__nav">RETRO / PC<span></span></div>
+              <div class="sample__content">
+                <div><b>Retro<br>dators</b><span>Grozā ↗</span></div>
+                <img src="/assets/images/studio/computer.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+            </div>
+            <div class="sample sample--landing" hidden>
+              <div class="sample__nav">VIDEO / 01<span></span></div>
+              <div class="sample__content">
+                <div><b>Filmēšanas<br>kurss</b><span>Pieteikties ↗</span></div>
+                <img src="/assets/images/studio/video.webp" width="430" height="430" loading="lazy" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="samples__devices" role="group" aria-label="Piemēra ekrāna izmērs">
+          <button type="button" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg>Dators</button>
+          <button type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M10 19h4"/></svg>Telefons</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
-<script defer src="/js/assembly.js"></script>
 
-<section class="section section--white" aria-labelledby="types-title">
-  <div class="container">
-    <div class="section__header">
-      <h2 class="section__title" id="types-title">Kādu mājaslapas izveidi Jums vajag?</h2>
-      <p class="section__description">Ja nezināt, ar ko sākt, aprakstiet savu uzņēmumu formā lapas lejā — ieteikšu piemērotāko variantu un nosūtīšu precīzu cenu.</p>
-    </div>
-    <div class="grid-4">
-      <article class="card">
-        <h3 class="card__title">Vizītkartes lapa</h3>
-        <p class="card__text">Līdz 5 sadaļām: par uzņēmumu, pakalpojumi, kontakti. Piemērota maziem uzņēmumiem un pašnodarbinātajiem.</p>
-        <p class="card__foot"><strong>no 449 €</strong></p>
-      </article>
-      <article class="card">
-        <h3 class="card__title">Uzņēmuma mājaslapa</h3>
-        <p class="card__text">Neierobežots sadaļu skaits: atsevišķa lapa katram pakalpojumam, „Par mums”, blogs un kontakti.</p>
-        <p class="card__foot"><strong>no 799 €</strong></p>
-      </article>
-      <article class="card">
-        <h3 class="card__title">Interneta veikals</h3>
-        <p class="card__text">Preču katalogs, grozs, pasūtīšana un maksājumu integrācija. Uzņēmumiem, kas vēlas tirgoties tiešsaistē.</p>
-        <p class="card__foot"><strong>no 1 299 €</strong></p>
-      </article>
-      <article class="card">
-        <h3 class="card__title">Landing lapa</h3>
-        <p class="card__text">Viena lapa vienam piedāvājumam — reklāmas kampaņai vai konkrētam produktam. Piemērs: <a class="link" href="https://maropro.lv/" target="_blank" rel="noopener">maropro.lv</a>.</p>
-        <p class="card__foot"><a href="#pieteikties" class="text-link">Pieprasīt cenu {{arrow}}</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="projekti" aria-labelledby="work-title">
+<section class="section portfolio" id="projekti" aria-labelledby="work-title">
   <div class="container">
     <div class="section__header section__header--row">
       <div>
-<h2 class="section__title" id="work-title">Mājaslapas, ko esmu izstrādājis</h2>
-        <p class="section__description">7 mājaslapas izstrādātas no nulles un 1 landing lapa. Skaitļi — klikšķi no Google meklēšanas pēdējās 90 dienās (24.07.–21.10.2026) salīdzinājumā ar iepriekšējām 90 dienām.</p>
+        <h2 class="section__title" id="work-title">Darbi un rezultāti</h2>
+      </div>
+      <div class="finishes" role="group" aria-label="Datora krāsa">
+        <button type="button" data-finish="#21644b" aria-pressed="true" aria-label="Meža zaļš" title="Meža zaļš"></button>
+        <button type="button" data-finish="#ede6ca" aria-pressed="false" aria-label="Ziloņkaula balts" title="Ziloņkaula balts"></button>
+        <button type="button" data-finish="#ec572a" aria-pressed="false" aria-label="Oranžs" title="Oranžs"></button>
       </div>
       <a href="/projekti/" class="text-link">Visi projekti {{arrow}}</a>
     </div>
-    <div class="proof-grid">
+    <div class="exhibit">
+      <div class="terminal" aria-hidden="true"><canvas></canvas><img class="terminal__still" alt="" hidden></div>
+      <div class="proof-grid" aria-live="polite">
       {{project:tehnologijuakademija}}
       {{project:lazergriezeji}}
       {{project:cncfrezes}}
@@ -168,15 +235,23 @@
       {{project:cncpakalpojumi}}
       {{project:bratus}}
     </div>
-    <p class="source-note">Avots: Google Search Console, šo domēnu īpašnieka piekļuve.</p>
+      <div class="channels">
+        <button type="button" aria-label="Iepriekšējais projekts">←</button>
+        <span class="channel-number"></span>
+        <button type="button" aria-label="Nākamais projekts">→</button>
+        <a href="#kalkulators">Cena ↓</a>
+      </div>
+    </div>
+    <p class="portfolio__note">Google Search Console dati par klikšķiem no 24.07. līdz 21.10.2026. salīdzinājumā ar iepriekšējām 90 dienām.</p>
   </div>
 </section>
 
 <section class="section section--white section--line" id="kalkulators" aria-labelledby="calc-title">
   <div class="container">
-    <div class="section__header">
-<h2 class="section__title" id="calc-title">Cik maksā mājaslapas izstrāde?</h2>
-      <p class="section__description">Mājaslapas izstrāde maksā no 449 € (vizītkartes lapa, 3–5 darba dienas), no 799 € (uzņēmuma mājaslapa, 2–4 nedēļas) un no 1 299 € (interneta veikals), bez PVN. Pēc palaišanas — hostings 10 € mēnesī un .lv domēns 20 € gadā. Kalkulatorā redzēsiet aptuveno cenu ar papildopcijām.</p>
+    <div class="section__header estimate">
+      <img src="/assets/images/studio/calculator.webp" width="430" height="430" alt="" loading="lazy">
+      <h2 class="section__title" id="calc-title">Cik maksā mājaslapas izstrāde?</h2>
+      <p class="section__description">Izvēlieties mājaslapas veidu un vajadzīgās funkcijas. Aprēķinā redzēsiet vienreizējās izstrādes izmaksas bez PVN. Par hostingu un domēnu jāmaksā atsevišķi.</p>
     </div>
     <div class="calc" id="calc">
       <div>
@@ -280,17 +355,37 @@
   </div>
 </section>
 
-<section class="section section--ink" aria-labelledby="process-title">
+<section class="section section--ink journey" aria-labelledby="process-title">
   <div class="container">
-    <div class="section__header">
-<h2 class="section__title" id="process-title">Kā notiek mājaslapas izstrāde</h2>
+    <h2 class="section__title" id="process-title">Kā top mājaslapa</h2>
+    <div class="journey__rail" role="group" aria-labelledby="process-title">
+        <div><button type="button" aria-controls="phase-copy-1"><span>01</span><img src="/assets/images/studio/compass.webp" width="72" height="72" alt="" loading="lazy">Plāns</button></div>
+        <div><button type="button" aria-controls="phase-copy-2"><span>02</span><img src="/assets/images/studio/typewriter.webp" width="72" height="72" alt="" loading="lazy">Dizains</button></div>
+        <div><button type="button" aria-controls="phase-copy-3"><span>03</span><img src="/assets/images/studio/computer.webp" width="72" height="72" alt="" loading="lazy">Pārbaude</button></div>
+        <div><button type="button" aria-controls="phase-copy-4"><span>04</span><img src="/assets/images/handset.webp" width="72" height="72" alt="" loading="lazy">Palaišana</button></div>
     </div>
-    <ol class="steps steps--row">
-      <li><strong>Saruna un prasības</strong>Izrunājam mērķus, mērķauditoriju un funkcionalitāti. Vienojamies par apjomu un termiņu.</li>
-      <li><strong>Dizains</strong>Veidoju dizainu, kas atbilst Jūsu zīmolam. Maketus redzat pirms izstrādes sākuma.</li>
-      <li><strong>Izstrāde un testēšana</strong>Pievienoju vajadzīgo funkcionalitāti un pārbaudu mājaslapu dažādās ierīcēs un pārlūkprogrammās.</li>
-      <li><strong>Palaišana un atbalsts</strong>Palaižu mājaslapu, nodrošinu hostingu un uzturēšanu. Ja vēlaties, turpinu ar SEO.</li>
-    </ol>
+    <div class="journey__content">
+      <div>
+        <div class="journey__panels">
+          <div id="phase-copy-1"><h3>Saruna un plāns</h3><p>Vienojamies par apjomu un termiņu. Kameru darbnīcas piemērā svarīgākais ir zvans, tāpēc jau skicē paredzu vietu zvana pogai.</p></div>
+          <div id="phase-copy-2"><h3>Dizains</h3><p>Parādu maketu pirms programmēšanas. Kopā pārbaudām, vai klients uzreiz saprot, ko darbnīca piedāvā un kā ar to sazināties.</p></div>
+          <div id="phase-copy-3"><h3>Izstrāde un pārbaude</h3><p>Izveidoju lapu un pārbaudu to dažādos pārlūkos un ierīcēs. Telefonā izmēģinu, vai pieskāriens pogai atver pareizo numuru.</p></div>
+          <div id="phase-copy-4"><h3>Palaišana un atbalsts</h3><p>Pēc Jūsu apstiprinājuma publicēju lapu un vēlreiz pārbaudu saites. Nodrošinu hostingu un uzturēšanu. Ja vēlaties, turpinām darbu pie SEO.</p></div>
+        </div>
+        <a class="journey__contact btn" href="#pieteikties">Pārrunāt manu projektu →</a>
+      </div>
+      <div class="trial">
+        <p>Piemērs · Fotoaparātu darbnīca</p>
+        <div class="trial__window" aria-hidden="true">
+          <div class="trial__bar">● ● ●　　FOTO / 35</div>
+          <div class="trial__site">
+            <div><b>Kameru<br>remonts</b><span>Zvanīt ↗</span></div>
+            <img src="/assets/images/studio/camera.webp" width="430" height="430" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="trial__feedback"><span>Skicē iezīmēta vieta zvana pogai</span><span>Zvana poga tagad ir redzama</span><span>Pārbaude telefona ekrānā</span><span>✓ Lapa publicēta</span></div>
+      </div>
+    </div>
   </div>
 </section>
 

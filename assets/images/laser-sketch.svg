@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#90d5bb" opacity=".23"/>
+    </pattern>
+    <g id="handle" stroke="#ccffab" stroke-width="2" fill="#164737">
+      <rect x="-5" y="-5" width="10" height="10"/>
+    </g>
+    <g id="stat">
+      <path d="M0 0h108v55H0z" fill="#194e3f" stroke="#a1d5bc"/>
+      <path d="M16 20h36m-36 16h67" stroke="#bbdfd0" stroke-width="6"/>
+    </g>
+  </defs>
+  <rect width="960" height="600" fill="#123d34"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+  <path d="M43 0v600M480 0v600M918 0v600M0 144h960M0 411h960M0 533h960" fill="none" stroke="#c1f0cd" stroke-dasharray="6 6" opacity=".56"/>
+  <path d="M0 62h960V0H0Z" fill="#d0eee4"/>
+  <path d="M44 21h82m161 0h51m22 0h68m24 0h37m23 0h40m22 0h52m93 0h128M44 50h178" stroke="#296654" stroke-width="9"/>
+  <rect x="852" y="10" width="65" height="21" fill="#2a644e"/>
+  <g fill="#c2edae">
+    <path d="M43 115h215v10H43zm0 388h171v30H43z"/>
+    <path d="M222 503h154v30H222Z" fill="none" stroke="#c2edae"/>
+  </g>
+  <g fill="#ccf3e5">
+    <path opacity=".74" d="M43 157h399v46H43zM43 345h411v46H43z"/>
+    <path d="M43 218h424v48H43zM43 282h245v48H43z"/>
+    <path opacity=".6" d="M43 427h310v8H43zm0 18h298v8H43zm0 18h51v8H43z"/>
+  </g>
+  <path d="M32 144h448v267H32z" fill="none" stroke="#c2edae" stroke-width="2"/>
+  <use href="#handle" x="32" y="144"/><use href="#handle" x="480" y="144"/>
+  <use href="#handle" x="32" y="411"/><use href="#handle" x="480" y="411"/>
+  <g stroke="#bcead7" fill="none" stroke-width="2">
+    <path d="M511 84h387v433H511zM511 84l387 433m0-433L511 517" stroke-dasharray="7 7" opacity=".6"/>
+    <g fill="#205444">
+      <path d="M892 98L545 188v100l347-65Z"/>
+      <path d="M579 84h89v138h-89zM590 84h66v128h-66z"/>
+      <path d="M608 162l117-20 27 121-136 21zM521 261l151-18v194l-151 6zM531 271l132-14v169l-132 5z"/>
+      <path d="M588 201l91-12v121l-91 18zM532 443h79v47h-79zM550 491l13 18h18l13-18z"/>
+      <circle cx="613" cy="216" r="7"/><circle cx="652" cy="211" r="7"/>
+      <path d="M538 300l42-4m-42 14 42-4m97-39 155-28m-155 44 155-28"/>
+    </g>
+    <path d="M554 321l-18 50h37zM554 339v17m0 4v4" stroke="#dcffa8"/>
+  </g>
+  <use href="#stat" x="636" y="545"/><use href="#stat" x="744" y="545"/><use href="#stat" x="852" y="545"/>
+</svg>
