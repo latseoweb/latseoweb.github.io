@@ -34,7 +34,7 @@ PHOTO = "/assets/images/adrians-stankevics.webp"
 FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"
 TODAY = dt.date.today().isoformat()
 # Cache-busting by content, so a daily blog build does not rewrite every page
-ASSET_V = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("css/style.css", "js/main.js")}
+ASSET_V = {f: hashlib.md5((ROOT / f).read_bytes()).hexdigest()[:8] for f in ("css/style.css", "css/studio.css", "js/main.js")}
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 
 ORG = {
@@ -307,6 +307,9 @@ def breadcrumbs_html(crumbs, lang):
 
 def head(meta, graph):
     t = T[meta["lang"]]
+    extra = meta.get("head_extra", "")
+    if meta["path"] not in (t["home"], t["home"] + "majaslapas-izstrade/"):
+        extra += f'\n  <link rel="stylesheet" href="/css/studio.css?v={ASSET_V["css/studio.css"]}">'
     url = SITE + meta["path"]
     lv_url, en_url = lang_pair(meta)
     has_pair = bool(meta.get("en") if meta["lang"] == "lv" else meta.get("lv"))
@@ -347,7 +350,7 @@ def head(meta, graph):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{FONTS}" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v={ASSET_V["css/style.css"]}">{meta.get("head_extra", "")}
+  <link rel="stylesheet" href="/css/style.css?v={ASSET_V["css/style.css"]}">{extra}
   <script type="application/ld+json">
 {schema}
   </script>
@@ -515,7 +518,7 @@ def article_art(post):
 def post_card(p, feature=False):
     t = T[p["lang"]]
     return (f'<a class="post-card{" post-card--feature" if feature else ""}" href="{p["path"]}">'
-            f'<img class="post-card__cover" src="{article_art(p)}" alt="" width="430" height="430" loading="lazy">'
+            f'<img class="post-card__cover" src="{article_art(p)}" alt="" width="430" height="430" loading="{"eager" if feature else "lazy"}">'
             f'<span class="post-card__body"><span class="post-card__meta">{esc(p["category"])} · {fmt_date(p["date"], p["lang"])}</span>'
             f'<span class="post-card__title">{p["h1"]}</span><span class="post-card__excerpt">{esc(p["description"])}</span>'
             f'<span class="post-card__more">{t["read_more"]}</span></span></a>')
@@ -572,12 +575,13 @@ def render_post(m, posts):
 
 def render_blog_index(posts, lang):
     t = T[lang]
-    cards = post_card(posts[0], True) + "".join(post_card(p) for p in posts[1:])
+    cards = "".join(post_card(p) for p in posts[1:])
     meta = {"lang": lang, "path": t["blog"], "title": t["blog_title"], "description": t["blog_desc"],
             "crumbs": [(t["home"], t["home_label"]), (t["blog"], t["blog_label"])], "page_type": "CollectionPage",
             "body": f'''<section class="page-hero journal"><div class="container">{{{{breadcrumbs}}}}
 <h1 class="page-title">{t["blog_h1"].replace("SEO", "<span>SEO</span>")}</h1>
-<p class="lead">{t["blog_lead"]}</p></div></section>
+<p class="lead">{t["blog_lead"]}</p>
+{post_card(posts[0], True)}</div></section>
 <section class="section"><div class="container"><div class="blog-grid">{cards}</div></div></section>'''}
     if lang == "lv":
         meta["en"] = "/en/blogs/"

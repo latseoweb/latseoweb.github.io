@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/css/style.css?v=791a5a65">
+  <link rel="stylesheet" href="/css/studio.css?v=aabeb0c2">
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -171,23 +172,34 @@
   </div>
 </header>
 <main id="main-content">
-<section class="page-hero">
+<section class="page-hero studio studio--work studio--dark">
   <div class="container">
-    <nav class="breadcrumbs" aria-label="Ceļš"><a href="/">Sākums</a><span aria-hidden="true">/</span><span aria-current="page">Projekti</span></nav>
-    <h1 class="page-title">Mājaslapas un <span>SEO projekti</span></h1>
-    <div class="showcase">
-      <div class="showcase__art showcase__art--work"><img src="/assets/images/work/laser.webp" width="960" height="600" alt=""><img src="/assets/images/work/cncfrezes.webp" width="960" height="600" alt=""><img src="/assets/images/work/tehnologijuakademija.webp" width="960" height="600" alt=""></div>
-      <div class="showcase__copy">
-        <p class="lead">Esmu izstrādājis septiņas mājaslapas un vienu kampaņas lapu. Vēl trim uzņēmumiem strādāju pie SEO. Pie projektiem salīdzinu Google klikšķus no 24.07. līdz 21.10.2026. ar iepriekšējām 90 dienām.</p>
+    <div class="studio__intro">
+      <nav class="breadcrumbs" aria-label="Ceļš"><a href="/">Sākums</a><span aria-hidden="true">/</span><span aria-current="page">Projekti</span></nav>
+      <h1 class="page-title">Mājaslapas un <span>SEO projekti</span></h1>
+      <p class="lead">Esmu izstrādājis septiņas mājaslapas un vienu kampaņas lapu. Vēl trim uzņēmumiem strādāju pie SEO. Pie projektiem salīdzinu Google klikšķus no 24.07. līdz 21.10.2026. ar iepriekšējām 90 dienām.</p>
+      <div class="page-hero__actions">
+        <a href="#dev-title" class="btn btn--primary">Mājaslapas ↓</a>
+        <a href="#seo-title" class="btn btn--ghost">SEO klienti ↓</a>
       </div>
+    </div>
+    <div class="studio__object" aria-hidden="true">
+      <img src="/assets/images/work/laser.webp" width="960" height="600" alt="">
+      <img src="/assets/images/work/cncfrezes.webp" width="960" height="600" alt="">
+      <img src="/assets/images/work/tehnologijuakademija.webp" width="960" height="600" alt="">
     </div>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="dev-title">
   <div class="container">
-    <div class="section__header">
-<h2 class="section__title" id="dev-title">Izstrādāts no nulles</h2>
+    <div class="section__header section__header--row">
+      <h2 class="section__title" id="dev-title">Izstrādāts no nulles</h2>
+      <fieldset class="gallery-switch">
+        <legend class="sr-only">Projektu skats</legend>
+        <label><input class="sr-only" type="radio" name="view" value="gallery" checked><span>Galerija</span></label>
+        <label><input class="sr-only" type="radio" name="view" value="list"><span>Saraksts</span></label>
+      </fieldset>
     </div>
     <div class="proof-grid gallery">
       <a class="proof-card" href="https://tehnologijuakademija.lv/" target="_blank" rel="noopener"><img src="/assets/images/work/tehnologijuakademija.webp" alt="tehnologijuakademija.lv sākumlapa" width="960" height="600" loading="lazy"><span class="proof-card__body"><span class="proof-card__name">tehnologijuakademija.lv</span><span class="proof-card__tag">Pilna izstrāde · inženierijas apmācības</span><span class="proof-card__metric">0 → 212 klikšķi<small>no Google 90 dienās</small></span></span></a>

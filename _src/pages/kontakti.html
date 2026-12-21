@@ -8,16 +8,20 @@
   "page_type": "ContactPage"
 }
 -->
-<section class="page-hero">
+<section class="page-hero studio studio--handset">
   <div class="container">
-    {{breadcrumbs}}
-    <h1 class="page-title">Sazinieties <span>ar mani</span></h1>
-    <div class="showcase">
-      <div class="showcase__art showcase__art--handset"><img src="/assets/images/handset.webp" width="1536" height="1024" alt=""></div>
-      <div class="showcase__copy">
-        <p class="lead">Atbildu 24 stundu laikā — ar pirmajiem ieteikumiem vai aicinājumu uz īsu sarunu. Ātrāk — zvaniet vai rakstiet WhatsApp.</p>
-        <div class="page-hero__actions"><a href="tel:{{phone}}" class="btn btn--primary">{{phone_h}} {{arrow}}</a><a href="mailto:{{email}}" class="text-link">{{email}}</a></div>
+    <div class="studio__intro">
+      {{breadcrumbs}}
+      <h1 class="page-title">Sazinieties <span>ar mani</span></h1>
+      <p class="lead">Atbildu 24 stundu laikā — ar pirmajiem ieteikumiem vai aicinājumu uz īsu sarunu. Ātrāk — zvaniet vai rakstiet WhatsApp.</p>
+      <div class="page-hero__actions">
+        <a href="tel:{{phone}}" class="btn btn--primary">{{phone_h}} {{arrow}}</a>
+        <a href="mailto:{{email}}" class="text-link">{{email}}</a>
+        <a class="text-link" href="#message">Rakstīt ziņu ↓</a>
       </div>
+    </div>
+    <div class="studio__object" aria-hidden="true">
+      <img src="/assets/images/handset.webp" width="1536" height="1024" alt="">
     </div>
   </div>
 </section>
@@ -42,7 +46,7 @@
       <h3 style="font-size:var(--fs-md);margin:2rem 0 .75rem">Rekvizīti</h3>
       <p class="small">Baltic SEO, SIA<br>Reģ. nr.: 40203749304<br>PVN maksātāja nr.: LV40203749304<br>Juridiskā adrese: Ķekavas nov., Ķekavas pag., Odukalns, Kārklu iela 4, LV-2123</p>
     </div>
-    <div class="form-card">
+    <div class="form-card" id="message">
       <h2 style="font-size:var(--fs-xl);margin-bottom:1rem">Rakstiet</h2>
       {{form:contact|Kontaktu lapa}}
     </div>

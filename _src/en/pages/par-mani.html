@@ -9,15 +9,19 @@
   "page_type": "AboutPage"
 }
 -->
-<section class="page-hero">
+<section class="page-hero studio studio--portrait">
   <div class="container">
-    {{breadcrumbs}}
-    <h1 class="page-title">Adrians <span>Stankevičs</span></h1>
-    <div class="showcase">
-      <div class="showcase__art showcase__art--portrait"><img src="{{photo}}" alt="Adrians Stankevičs" width="360" height="360"></div>
-      <div class="showcase__copy">
-        <p class="lead">I run LatSEO on my own in Riga. I build websites and help customers find them on Google. You work directly with me from the first call to launch.</p>
+    <div class="studio__intro">
+      {{breadcrumbs}}
+      <h1 class="page-title">Adrians <span>Stankevičs</span></h1>
+      <p class="lead">I run LatSEO on my own in Riga. I build websites and help customers find them on Google. You work directly with me from the first call to launch.</p>
+      <div class="page-hero__actions">
+        <a href="/en/kontakti/" class="btn btn--primary">Get in touch {{arrow}}</a>
+        <a class="btn btn--ghost" href="{{linkedin}}" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
+    </div>
+    <div class="studio__object" aria-hidden="true">
+      <img src="{{photo}}" alt="Adrians Stankevičs" width="360" height="360">
     </div>
   </div>
 </section>

@@ -9,23 +9,34 @@
   "page_type": "CollectionPage"
 }
 -->
-<section class="page-hero">
+<section class="page-hero studio studio--work studio--dark">
   <div class="container">
-    {{breadcrumbs}}
-    <h1 class="page-title">Websites and <span>SEO projects</span></h1>
-    <div class="showcase">
-      <div class="showcase__art showcase__art--work"><img src="/assets/images/work/laser.webp" width="960" height="600" alt=""><img src="/assets/images/work/cncfrezes.webp" width="960" height="600" alt=""><img src="/assets/images/work/tehnologijuakademija.webp" width="960" height="600" alt=""></div>
-      <div class="showcase__copy">
-        <p class="lead">I’ve built seven websites and one landing page. I also work on SEO for three other businesses. The figures compare Google clicks from 24 July to 21 October 2026 with the previous 90 days.</p>
+    <div class="studio__intro">
+      {{breadcrumbs}}
+      <h1 class="page-title">Websites and <span>SEO projects</span></h1>
+      <p class="lead">I’ve built seven websites and one landing page. I also work on SEO for three other businesses. The figures compare Google clicks from 24 July to 21 October 2026 with the previous 90 days.</p>
+      <div class="page-hero__actions">
+        <a href="#dev-title" class="btn btn--primary">Websites ↓</a>
+        <a href="#seo-title" class="btn btn--ghost">SEO clients ↓</a>
       </div>
+    </div>
+    <div class="studio__object" aria-hidden="true">
+      <img src="/assets/images/work/laser.webp" width="960" height="600" alt="">
+      <img src="/assets/images/work/cncfrezes.webp" width="960" height="600" alt="">
+      <img src="/assets/images/work/tehnologijuakademija.webp" width="960" height="600" alt="">
     </div>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="dev-title">
   <div class="container">
-    <div class="section__header">
-<h2 class="section__title" id="dev-title">Built from scratch</h2>
+    <div class="section__header section__header--row">
+      <h2 class="section__title" id="dev-title">Built from scratch</h2>
+      <fieldset class="gallery-switch">
+        <legend class="sr-only">Project view</legend>
+        <label><input class="sr-only" type="radio" name="view" value="gallery" checked><span>Gallery</span></label>
+        <label><input class="sr-only" type="radio" name="view" value="list"><span>List</span></label>
+      </fieldset>
     </div>
     <div class="proof-grid gallery">
       {{project:tehnologijuakademija}}
